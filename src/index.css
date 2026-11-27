@@ -900,42 +900,36 @@ a:not([class]) { color: var(--color-signal); }
 
 .nav-cta {
   display: none;
-  position: relative;
   align-items: center;
-  min-height: calc(var(--spacing) * 11);
-  margin-left: calc(var(--spacing) * 3);
-  padding: calc(var(--spacing) * 2) 0;
+  min-height: calc(var(--spacing) * 9);
+  padding: 0 calc(var(--spacing) * 4);
   line-height: 1;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
   color: var(--color-chalk);
-}
-
-.nav-cta::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(50% - 0.85em);
-  height: 1px;
-  background: var(--color-signal);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--duration-tap) var(--ease-signal);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--duration-tap) var(--ease-signal),
+    border-color var(--duration-tap) var(--ease-signal);
 }
 
 @media (hover: hover) {
-  .nav-cta:hover::after {
-    transform: scaleX(1);
+  .nav-cta:hover {
+    color: var(--color-signal);
+    border-color: var(--color-signal);
   }
 }
 
-.nav-cta:active::after {
-  transform: scaleX(0);
+.nav-cta:focus-visible {
+  color: var(--color-signal);
+  border-color: var(--color-signal);
+  outline: none;
 }
 
 .nav-toggle {
@@ -959,8 +953,23 @@ a:not([class]) { color: var(--color-signal); }
 }
 
 @media (min-width: 768px) {
+  /* Three equal-weight zones keep the links centred no matter how wide the wordmark is. */
+  .nav-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .nav-wordmark {
+    justify-self: start;
+  }
+
   .nav-links {
     display: flex;
+  }
+
+  .nav-actions {
+    justify-self: end;
+    gap: calc(var(--spacing) * 3);
   }
 
   .nav-cta {

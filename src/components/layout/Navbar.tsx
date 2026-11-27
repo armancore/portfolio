@@ -112,13 +112,13 @@ const Navbar = () => {
                 {link.label}
               </Link>
             ))}
-
-            <Link to="/contact" className="nav-cta">
-              {NAV_COPY.cta}
-            </Link>
           </nav>
 
           <div className="nav-actions">
+            <Link to="/contact" className="nav-cta">
+              {NAV_COPY.cta}
+            </Link>
+
             <ThemeToggle className="nav-actions__theme" />
 
             <button
