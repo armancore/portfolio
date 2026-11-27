@@ -16,7 +16,7 @@ I'm looking for an internship or junior role where someone more experienced revi
 
 - **Frontend:** React, Vite, Tailwind CSS, JavaScript, TypeScript
 - **Backend:** Node.js, Express, Prisma, PostgreSQL, REST APIs, JWT auth
-- **Languages:** JavaScript, Java, C++, Python
+- **Languages:** JavaScript, TypeScript, Python
 - **Tools:** Git, GitHub, GitHub Actions, ESLint
 - **From my degree:** networking (TCP/IP, DNS), Linux basics, cybersecurity
 

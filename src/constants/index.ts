@@ -68,7 +68,7 @@ export const PERSONAL_INFO = {
   context: "IT student in Kathmandu",
   tagline: "Building things that live on the internet.",
   email: "contact@armankhan.com.np",
-  location: "Tinkune, Kathmandu, Nepal",
+  location: "Kathmandu, Nepal",
   hometown: "Damak, Jhapa, Nepal",
   institution: "Texas College of Management and IT",
   degree: "Bachelor of Information Technology",
@@ -78,7 +78,7 @@ export const PERSONAL_INFO = {
     "I build full-stack web applications — the interface people use and the systems behind it. The interesting part is making both hold up when someone uses them in a way you didn't plan for.",
   bio: [
     "I'm a Bachelor of Information Technology student at Texas College of Management and IT in Kathmandu, originally from Damak, Jhapa — a move that traded a small-town pace for a city with a lot more going on.",
-    "I currently focus on frontend web development with React, Next.js, TypeScript, Vite, and Tailwind CSS while actively learning backend development with Node.js, Express, Prisma, and PostgreSQL by building real projects from scratch. My technical foundation also includes Java, C++, Python, and a strong curiosity for how systems work under the hood.",
+    "I currently focus on frontend web development with React, Next.js, TypeScript, Vite, and Tailwind CSS while actively learning backend development with Node.js, Express, Prisma, and PostgreSQL by building real projects from scratch. My technical foundation also includes Python and a strong curiosity for how systems work under the hood.",
     "Beyond code, I study networking, cybersecurity fundamentals, and IT infrastructure as part of my degree. I am actively looking for internship and junior developer opportunities where I can contribute real value from day one and keep growing through real-world collaboration."
   ]
 };
@@ -173,7 +173,7 @@ export const BENTO_SKILLS: { icon: string; title: string; desc: string }[] = [
   { icon: "Layers", title: "Frontend", desc: "React, Next.js and Tailwind CSS — responsive, pixel-perfect interfaces." },
   { icon: "Cpu", title: "Backend", desc: "Node.js, Express, PostgreSQL and Prisma — REST APIs with JWT auth." },
   { icon: "Globe", title: "Networking", desc: "TCP/IP, DNS, Linux and cybersecurity fundamentals." },
-  { icon: "Code2", title: "Languages", desc: "JavaScript, TypeScript, Python, Java and C++." }
+  { icon: "Code2", title: "Languages", desc: "JavaScript, TypeScript and Python." }
 ];
 
 export const CONTACT_PAGE = {
@@ -323,9 +323,8 @@ export const SKILLS: Skill[] = [
     tags: [
       { label: "React 19" },
       { label: "Next.js" },
-      { label: "Tailwind CSS v4" },
-      { label: "HTML5 & CSS3" },
-      { label: "Responsive design" }
+      { label: "TypeScript" },
+      { label: "Tailwind CSS" }
     ]
   },
   {
@@ -335,11 +334,22 @@ export const SKILLS: Skill[] = [
     description: "Building REST APIs with token-based auth, relational schemas, and request validation.",
     tags: [
       { label: "Node.js" },
-      { label: "Express.js" },
-      { label: "PostgreSQL" },
-      { label: "Prisma 7" },
+      { label: "Express" },
+      { label: "Django REST" },
+      { label: "Socket.IO" },
       { label: "REST APIs" },
       { label: "JWT auth" }
+    ]
+  },
+  {
+    id: 7,
+    title: "Databases",
+    icon: "Server",
+    description: "Relational schemas, migrations and caching behind the APIs.",
+    tags: [
+      { label: "PostgreSQL" },
+      { label: "Prisma" },
+      { label: "Redis" }
     ]
   },
   {
@@ -350,9 +360,7 @@ export const SKILLS: Skill[] = [
     tags: [
       { label: "JavaScript" },
       { label: "TypeScript" },
-      { label: "Python" },
-      { label: "Java (OOP)" },
-      { label: "C++ (OOP)" }
+      { label: "Python" }
     ]
   },
   {
@@ -362,10 +370,9 @@ export const SKILLS: Skill[] = [
     description: "Efficient development workflows with modern tooling and CI/CD.",
     tags: [
       { label: "Git" },
-      { label: "GitHub" },
       { label: "GitHub Actions" },
+      { label: "Docker" },
       { label: "Vite" },
-      { label: "npm" },
       { label: "ESLint" }
     ]
   },
@@ -402,7 +409,7 @@ export const PROJECTS: Project[] = [
     num: "01",
     slug: "trilearn",
     title: "TriLearn",
-    description: "A full-stack student learning and management platform with three access levels for administrators, instructors, and students.",
+    description: "Self-hosted college management system with admin, instructor and student roles: admissions, QR attendance, marks, assignments, real-time notices and a student mobile app.",
     longDescription: "TriLearn is a student learning and management platform I am currently building for schools and colleges. It supports three core roles, administrators, instructors, and students, with a modern full-stack architecture using React, Vite, Node.js, Express, PostgreSQL, Prisma, JWT auth, Zod validation, and GitHub Actions for CI.",
     tags: [
       { label: "React" },
@@ -410,8 +417,10 @@ export const PROJECTS: Project[] = [
       { label: "Express" },
       { label: "PostgreSQL" },
       { label: "Prisma" },
-      { label: "JWT auth" },
-      { label: "EdTech" }
+      { label: "Socket.IO" },
+      { label: "Redis" },
+      { label: "Expo" },
+      { label: "Docker" }
     ],
     type: "full-stack",
     status: "live",
@@ -426,10 +435,10 @@ export const PROJECTS: Project[] = [
     slug: "sajilo-bus-ticketing",
     title: "Sajilo Bus Ticketing System",
     description:
-      "A bus ticketing system with a Django backend and a React frontend, deployed and live.",
+      "Bus booking with a Django REST API and a React frontend: concurrency-safe seat holds, eSewa payments and printable QR tickets.",
     longDescription:
-      "Sajilo Bus is a bus ticketing system with Django and Python on the backend and React on the frontend. It is deployed and live.",
-    tags: [{ label: "Django" }, { label: "React" }, { label: "Python" }],
+      "Sajilo Bus is a bus booking system with a Django REST API and a separate React frontend. Customers search trips, hold seats for ten minutes without double-booking, pay through eSewa and print QR tickets. Operators manage only their own fleet and schedules, while administrators see system-wide booking analytics.",
+    tags: [{ label: "Django REST" }, { label: "React" }, { label: "PostgreSQL" }, { label: "JWT auth" }, { label: "eSewa" }],
     type: "full-stack",
     status: "live",
     liveUrl: "https://sajilo-bus-neon.vercel.app/",
@@ -442,7 +451,7 @@ export const PROJECTS: Project[] = [
     slug: "kiteen",
     title: "Kiteen Nepal",
     description:
-      "E-commerce store and admin panel for a kids' shop in Damak, live on kiteen.com.np.",
+      "Client project: online store and admin panel for a kids' shop in Damak, with Cash on Delivery, Google sign-in, and product and order management.",
     longDescription:
       "A custom online store for a kids' shop in Damak, Jhapa, with Cash on Delivery, Google sign-in and an admin panel to manage products, orders and categories. Includes festival themes, dark mode and SEO scoring 100 on Lighthouse.",
     tags: [

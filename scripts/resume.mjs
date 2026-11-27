@@ -23,13 +23,12 @@ const PROJECT_SLUGS = [
   'trilearn',
   'kiteen',
   'sajilo-bus-ticketing',
-  'weather-intelligence-platform',
   'nepal-patra',
-  'articlehub',
 ];
 const SKILL_LABELS = {
   'Frontend Development': 'Frontend',
   'Backend Development': 'Backend',
+  Databases: 'Databases',
   'Programming Languages': 'Languages',
   'Dev Tools & Workflow': 'Tools',
   'Networking & Systems': 'Networking',
@@ -117,14 +116,14 @@ const html = `<!doctype html>
 <body>
   <header>
     <h1>${esc(PERSONAL_INFO.name)}</h1>
-    <p class="role">Full-Stack Web Developer · React · Node.js · PostgreSQL</p>
+    <p class="role">Full-Stack Web Developer · React · Next.js · Node.js · PostgreSQL</p>
     <p class="contact">${contact.map((c) => `<span>${c}</span>`).join('')}</p>
   </header>
 
   <section>
     <h2>Profile</h2>
-    <p class="summary">${esc(PERSONAL_INFO.intro.replace(/\s*—\s*/g, ': '))} ${esc(
-      `${PERSONAL_INFO.degree} student in Kathmandu with ${PROJECTS.filter((p) => p.status === 'live').length} live projects, a shipped client e-commerce store, and a focus on authentication, data modelling and APIs. Looking for an internship or junior developer role.`
+    <p class="summary">${esc(
+      `Full-stack developer and ${PERSONAL_INFO.degree} student in Kathmandu. I build web apps end to end with React, Next.js, Node.js and PostgreSQL, and have shipped a live online store for a client. I focus on the parts users never see: authentication, data models and APIs that hold up when the input is wrong. Looking for an internship or junior developer role.`
     )}</p>
   </section>
 
