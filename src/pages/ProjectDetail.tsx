@@ -14,7 +14,15 @@ const ProjectDetail = () => {
 
   if (!project) return <NotFound />;
 
+  const study = project.caseStudy;
+
   const rows: { label: string; value: React.ReactNode }[] = [
+    ...(study
+      ? [
+          { label: PROJECT_DETAIL.roleLabel, value: study.role },
+          { label: PROJECT_DETAIL.timelineLabel, value: study.timeline },
+        ]
+      : []),
     { label: PROJECT_DETAIL.typeLabel, value: project.type },
     { label: PROJECT_DETAIL.statusLabel, value: project.status },
     {
@@ -22,6 +30,21 @@ const ProjectDetail = () => {
       value: project.tags.map((t) => t.label).join(' · '),
     },
   ];
+
+  const sectionHeading: React.CSSProperties = {
+    fontFamily: 'var(--font-display)',
+    fontWeight: 700,
+    fontSize: 'var(--text-2xl)',
+    color: 'var(--color-chalk)',
+    letterSpacing: '-0.02em',
+    margin: '0 0 calc(var(--spacing) * 3)',
+  };
+  const bodyText: React.CSSProperties = {
+    fontSize: 'var(--text-base)',
+    color: 'var(--color-chalk-2)',
+    lineHeight: 1.75,
+    margin: 0,
+  };
 
   return (
     <div style={{ minHeight: '100svh' }}>
@@ -85,7 +108,7 @@ const ProjectDetail = () => {
               margin: 0,
             }}
           >
-            {project.longDescription}
+            {study ? study.intro : project.longDescription}
           </m.p>
 
           <m.div
@@ -164,6 +187,86 @@ const ProjectDetail = () => {
               <span style={{ ...monoLabel, alignSelf: 'center' }}>{PROJECT_DETAIL.privateSource}</span>
             )}
           </m.div>
+
+          {study ? (
+            <>
+              <m.div
+                aria-hidden="true"
+                variants={revealRule}
+                style={{
+                  height: '1px',
+                  background: 'var(--color-rule)',
+                  transformOrigin: 'left',
+                  margin: 'calc(var(--spacing) * 14) 0 calc(var(--spacing) * 10)',
+                }}
+              />
+
+              <m.div variants={revealBody} style={{ margin: '0 0 calc(var(--spacing) * 14)' }}>
+                <p style={{ ...eyebrow, marginBottom: 'calc(var(--spacing) * 4)' }}>
+                  {PROJECT_DETAIL.screenshotsEyebrow}
+                </p>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {study.images.map((img, i) => (
+                    <figure
+                      key={img.src}
+                      style={{ margin: 0 }}
+                      className={i === 0 ? 'md:col-span-2' : undefined}
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        width={img.width}
+                        height={img.height}
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        style={{
+                          display: 'block',
+                          width: img.width < 600 ? 'auto' : '100%',
+                          maxWidth: '100%',
+                          height: img.width < 600 ? 'min(70vh, 560px)' : 'auto',
+                          margin: img.width < 600 ? '0 auto' : undefined,
+                          border: '1px solid var(--color-rule)',
+                          borderRadius: '10px',
+                        }}
+                      />
+                      <figcaption style={{ ...monoLabel, marginTop: 'calc(var(--spacing) * 2)' }}>
+                        {img.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </m.div>
+
+              <m.p variants={revealBody} style={{ ...eyebrow, marginBottom: 'calc(var(--spacing) * 6)' }}>
+                {PROJECT_DETAIL.caseStudyEyebrow}
+              </m.p>
+
+              <div style={{ maxWidth: '68ch', display: 'grid', gap: 'calc(var(--spacing) * 10)' }}>
+                {study.sections.map((section) => (
+                  <m.section key={section.heading} variants={revealBody}>
+                    <h2 style={sectionHeading}>{section.heading}</h2>
+                    <p style={bodyText}>{section.body}</p>
+                    {section.points ? (
+                      <ul
+                        style={{
+                          ...bodyText,
+                          margin: 'calc(var(--spacing) * 3) 0 0',
+                          paddingLeft: '1.2em',
+                          listStyle: 'square',
+                          display: 'grid',
+                          gap: 'calc(var(--spacing) * 2)',
+                        }}
+                      >
+                        {section.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </m.section>
+                ))}
+              </div>
+            </>
+          ) : null}
         </div>
       </m.section>
     </div>

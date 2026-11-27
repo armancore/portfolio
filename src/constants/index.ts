@@ -18,6 +18,22 @@ export interface Skill {
   tags: Tag[];
 }
 
+export interface CaseStudyImage {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
+export interface CaseStudy {
+  role: string;
+  timeline: string;
+  intro: string;
+  sections: { heading: string; body: string; points?: string[] }[];
+  images: CaseStudyImage[];
+}
+
 export interface Project {
   id: number;
   num: string;
@@ -32,6 +48,7 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   featured: boolean;
+  caseStudy?: CaseStudy;
 }
 
 export interface TimelineEntry {
@@ -290,7 +307,11 @@ export const PROJECT_DETAIL = {
   viewLive: "Live demo",
   viewSource: "Source",
   notDeployed: "Not deployed yet",
-  privateSource: "Private client code"
+  privateSource: "Private client code",
+  roleLabel: "Role",
+  timelineLabel: "Timeline",
+  caseStudyEyebrow: "Case study",
+  screenshotsEyebrow: "Screenshots"
 };
 
 export const NOT_FOUND_COPY = {
@@ -466,7 +487,64 @@ export const PROJECTS: Project[] = [
     status: "live",
     liveUrl: "https://kiteen.com.np",
     // No githubUrl: the code belongs to the client and the repository is private
-    featured: false
+    featured: false,
+    caseStudy: {
+      role: "Sole developer: design, build and deployment",
+      timeline: "Oct–Nov 2026 · 172 commits",
+      intro:
+        "Kiteen is a shop for kids and teens on Furniture Line in Damak, Jhapa, selling clothes, toys, shoes, baby care and school items. I built their online store and the admin panel the staff use to run it, from the first commit to the live site at kiteen.com.np.",
+      sections: [
+        {
+          heading: "The storefront",
+          body: "Mobile-first, with prices in rupees and delivery across Nepal from Damak.",
+          points: [
+            "Category pages filter by price, age, gender, brand and stock, with sorting and pagination.",
+            "Product pages have size and colour variants with stock per variant, and picking a colour switches to that colour's picture.",
+            "Guests can fill a cart without an account; it merges into their account when they sign in.",
+            "Checkout uses saved addresses and delivery zones, and an \"Order via chat\" button lets customers order on WhatsApp or Viber instead."
+          ]
+        },
+        {
+          heading: "Payments and delivery",
+          body: "The parts that touch money and parcels are where the real shop's needs showed up.",
+          points: [
+            "Customers pay Cash on Delivery or by Fonepay QR; for QR they upload a payment screenshot and staff confirm it in the admin panel.",
+            "Delivery charges come from the customer's zone and the product's weight, with a fixed charge for bulky items.",
+            "Confirmed orders are sent to the courier, Nepal Can Move, straight from the admin panel, and the parcel can be tracked from there."
+          ]
+        },
+        {
+          heading: "The admin panel",
+          body: "Everything the staff need to run the shop without asking me.",
+          points: [
+            "A dashboard with today's and this month's orders and revenue, pending orders, and low-stock alerts.",
+            "Product editing with image uploads, variants and per-colour pictures, plus flash sales with an end time.",
+            "Order status changes update stock automatically, and every order has a printable invoice.",
+            "Categories, banners, delivery zones, reviews and store settings are all editable without touching code."
+          ]
+        },
+        {
+          heading: "Getting money and stock right",
+          body: "The invisible half, and the part I care about most.",
+          points: [
+            "Prices are recalculated on the server and stored as whole rupees, so editing a price in the browser can't change what a customer pays.",
+            "Stock is deducted inside a database transaction with conditional updates, so two customers can't both buy the last item.",
+            "Every input is validated with Zod, and addresses and orders are checked against the signed-in account.",
+            "Admin pages and actions are checked on the server, not just hidden in the menu. Making someone an admin or blocking a customer needs their email typed out, a reason and a fresh identity check, and is written to a security log."
+          ]
+        },
+        {
+          heading: "Stack and hosting",
+          body: "Next.js 16, React 19, TypeScript, Tailwind CSS v4, PostgreSQL with Prisma 7, Clerk for accounts, Zod and Cloudinary for images. Hosted on Vercel with Neon Postgres, both in Singapore to stay close to Nepal, and Cloudflare for DNS."
+        }
+      ],
+      images: [
+        { src: "/case-studies/kiteen/home.webp", alt: "Kiteen home page with the shop banner, delivery and payment perks, and department icons", caption: "Home page", width: 1440, height: 900 },
+        { src: "/case-studies/kiteen/category.webp", alt: "Toys and Games category page with filters on the left and a product grid", caption: "Category page with filters", width: 1440, height: 900 },
+        { src: "/case-studies/kiteen/product.webp", alt: "Product page with gallery, price, stock, delivery charge checker and WhatsApp button", caption: "Product page", width: 1440, height: 900 },
+        { src: "/case-studies/kiteen/mobile.webp", alt: "Kiteen home page on a phone with the bottom navigation bar", caption: "On a phone", width: 390, height: 844 }
+      ]
+    }
   },
   {
     id: 4,
