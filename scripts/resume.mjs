@@ -62,6 +62,24 @@ const contact = [
   esc(PERSONAL_INFO.location),
 ];
 
+// Résumé-only detail lines under each project's one-line description.
+const PROJECT_POINTS = {
+  trilearn: [
+    "Found and fixed a password-reset flaw where the reset token wasn't tied to the account that requested it.",
+    'Real-time notices with Socket.IO and Redis, plus an Expo mobile app for students.',
+    'Runs with Docker Compose; every push is checked by a GitHub Actions CI pipeline.',
+  ],
+  kiteen: [
+    'Shop staff manage products, orders and categories themselves from the admin panel.',
+    'Festival themes, dark mode and a 100 Lighthouse SEO score.',
+  ],
+  'sajilo-bus-ticketing': [
+    'PostgreSQL-backed 10-minute seat holds, so two customers can never book the same seat.',
+    'Server-verified eSewa payments, JWT auth with token refresh, and OpenAPI documentation.',
+    'Customer, operator and administrator permissions kept separate.',
+  ],
+};
+
 const projectItems = PROJECT_SLUGS.map((slug) => bySlug.get(slug))
   .map(
     (p) => `
@@ -71,6 +89,7 @@ const projectItems = PROJECT_SLUGS.map((slug) => bySlug.get(slug))
           <span class="meta">${p.liveUrl ? `<a href="${p.liveUrl}">${bare(p.liveUrl)}</a>` : ''}</span>
         </header>
         <p>${esc(p.description)}</p>
+        ${PROJECT_POINTS[p.slug] ? `<ul class="points">${PROJECT_POINTS[p.slug].map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>` : ''}
         <p class="tags">${tags(p.tags)}</p>
       </article>`
   )
@@ -109,6 +128,9 @@ const html = `<!doctype html>
   .item .org { font-weight: 400; color: #55534f; }
   .meta { font: 400 8pt Plex, monospace; color: #6b6964; white-space: nowrap; }
   .item p { margin-top: 1.5pt; }
+  .points { margin: 2pt 0 2pt 11pt; }
+  .points li { margin-top: 1pt; padding-left: 2pt; }
+  .points li::marker { color: #a35a12; }
   .tags { font: 400 7.8pt Plex, monospace; color: #6b6964; }
   .more { margin-top: 7pt; font: 400 8pt Plex, monospace; color: #6b6964; }
 </style>
