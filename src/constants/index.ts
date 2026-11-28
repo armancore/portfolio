@@ -453,7 +453,7 @@ export const PROJECTS: Project[] = [
     description:
       "Client project: online store and admin panel for a kids' shop in Damak, with Cash on Delivery, Google sign-in, and product and order management.",
     longDescription:
-      "A custom online store for a kids' shop in Damak, Jhapa, with Cash on Delivery, Google sign-in and an admin panel to manage products, orders and categories. Includes festival themes, dark mode and SEO scoring 100 on Lighthouse.",
+      "A custom online store for a kids' shop in Damak, Jhapa, with Cash on Delivery, Google sign-in and an admin panel to manage products, orders and categories. Includes festival themes, dark mode, delivery charges by zone and product weight, and courier tracking with Nepal Can Move.",
     tags: [
       { label: "Next.js" },
       { label: "TypeScript" },
