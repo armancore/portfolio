@@ -71,7 +71,7 @@ const PROJECT_POINTS = {
   ],
   kiteen: [
     'Shop staff manage products, orders and categories themselves from the admin panel.',
-    'Festival themes, dark mode and a 100 Lighthouse SEO score.',
+    'Delivery charges by zone and product weight, with orders sent to the Nepal Can Move courier.',
   ],
   'sajilo-bus-ticketing': [
     'PostgreSQL-backed 10-minute seat holds, so two customers can never book the same seat.',
