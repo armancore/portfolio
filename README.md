@@ -28,7 +28,7 @@ It's built with React 19, Vite 7, Tailwind CSS v4, React Router v7 and Motion. E
 
 - Email: [contact@armankhan.com.np](mailto:contact@armankhan.com.np)
 - GitHub: [armancore](https://github.com/armancore)
-- LinkedIn: [techiee-arman](https://www.linkedin.com/in/techiee-arman/)
+- LinkedIn: [armankhan-dev](https://www.linkedin.com/in/armankhan-dev/)
 - Facebook: [techiee.arman](https://www.facebook.com/techiee.arman)
 - Instagram: [techiee.arman](https://www.instagram.com/techiee.arman)
 

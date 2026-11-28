@@ -309,7 +309,7 @@ export const NAV_LINKS: NavLink[] = [
 
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: "GitHub", url: "https://github.com/armancore", icon: "Github" },
-  { label: "LinkedIn", url: "https://www.linkedin.com/in/techiee-arman/", icon: "Linkedin" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/armankhan-dev/", icon: "Linkedin" },
   { label: "Facebook", url: "https://www.facebook.com/techiee.arman", icon: "Facebook" },
   { label: "Instagram", url: "https://www.instagram.com/techiee.arman", icon: "Instagram" }
 ];
@@ -719,9 +719,9 @@ export const CONTACT_LINKS: ContactLink[] = [
     iconName: "Github"
   },
   {
-    label: "linkedin.com/in/techiee-arman",
+    label: "linkedin.com/in/armankhan-dev",
     sublabel: "Work history",
-    href: "https://www.linkedin.com/in/techiee-arman/",
+    href: "https://www.linkedin.com/in/armankhan-dev/",
     iconName: "Linkedin"
   }
 ];
