@@ -777,6 +777,7 @@ a:not([class]) { color: var(--color-signal); }
   --logo-duration: 550ms;
   display: inline-flex;
   align-items: baseline;
+  isolation: isolate;
   white-space: nowrap;
   letter-spacing: 0.14em;
 }
@@ -784,32 +785,68 @@ a:not([class]) { color: var(--color-signal); }
 .arman-logo__part {
   display: block;
   overflow: hidden;
-  /* Room for the mono slash's descender so the clip box never cuts it. */
-  padding-block: 0.12em;
-  margin-block: -0.12em;
 }
 
 .arman-logo__rest {
   opacity: 1;
 }
 
-.arman-logo__code {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--logo-accent);
-  opacity: 0;
-}
-
 .arman-logo__initial {
+  position: relative;
   letter-spacing: 0.14em;
 }
 
+/* The end star: sits after the name, flies into the A when the name folds. */
+.arman-logo__star {
+  flex-shrink: 0;
+  align-self: center;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.02em;
+  color: var(--logo-accent);
+  transform-origin: 50% 50%;
+}
+
+/* The orbit around the A: hidden and flung wide while the name shows. */
+.arman-logo__orbit {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 2em;
+  height: 0.8em;
+  margin: -0.46em 0 0 -1em;
+  overflow: visible;
+  color: var(--logo-accent);
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(160deg) scale(2.6);
+}
+
+/* The far half passes behind the A, the near half in front of it. */
+.arman-logo__orbit--back { clip-path: inset(-50% -50% 50% -50%); }
+.arman-logo__orbit--front { z-index: 1; clip-path: inset(50% -50% -50% -50%); }
+
+.arman-logo__ring {
+  fill: none;
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+.arman-logo__ring { stroke: var(--color-chalk); }
+.arman-logo__orbit--back .arman-logo__ring { stroke-opacity: 0.45; }
+.arman-logo__orbit--front .arman-logo__ring { stroke-opacity: 0.85; }
+
 .arman-logo[data-collapsed] .arman-logo__rest { opacity: 0; }
-.arman-logo[data-collapsed] .arman-logo__code { opacity: 1; }
 .arman-logo[data-collapsed] .arman-logo__initial { letter-spacing: 0; }
-/* The mono slash carries wide side bearings; pull it in so "<A/>" reads as one mark. */
-.arman-logo[data-collapsed] .arman-logo__code:last-child { margin-left: -0.08em; }
+.arman-logo[data-collapsed] .arman-logo__star {
+  margin-left: -0.72em;
+  opacity: 0;
+  transform: translateX(-0.7em) scale(0.2) rotate(180deg);
+}
+.arman-logo[data-collapsed] .arman-logo__orbit {
+  opacity: 1;
+  transform: none;
+}
 
 /* Transitions start only after measuring, so a mid-page reload settles without animating. */
 .arman-logo[data-ready] .arman-logo__part,
@@ -817,17 +854,42 @@ a:not([class]) { color: var(--color-signal); }
   transition:
     max-width var(--logo-duration) var(--logo-ease),
     opacity calc(var(--logo-duration) * 0.6) var(--logo-ease),
-    letter-spacing var(--logo-duration) var(--logo-ease),
-    margin-left var(--logo-duration) var(--logo-ease);
+    letter-spacing var(--logo-duration) var(--logo-ease);
 }
 
-.arman-logo[data-ready][data-collapsed] .arman-logo__code {
-  transition-delay: 0ms, 120ms, 0ms, 0ms;
+/* Unfolding: the orbit spins outward and dissolves, then the star springs back to the end. */
+.arman-logo[data-ready] .arman-logo__orbit {
+  transition:
+    transform 650ms cubic-bezier(0.3, 0, 0.8, 0.6),
+    opacity 450ms cubic-bezier(0.4, 0, 1, 1) 150ms;
+}
+.arman-logo[data-ready] .arman-logo__star {
+  transition:
+    margin-left var(--logo-duration) var(--logo-ease),
+    opacity 300ms ease-out 260ms,
+    transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 220ms;
+}
+
+/* Folding: the star is pulled into the A, then the orbit swings in around it and settles. */
+.arman-logo[data-ready][data-collapsed] .arman-logo__star {
+  transition:
+    margin-left var(--logo-duration) var(--logo-ease),
+    opacity 250ms ease-in,
+    transform 350ms cubic-bezier(0.5, 0, 0.75, 0);
+}
+.arman-logo[data-ready][data-collapsed] .arman-logo__orbit {
+  transition:
+    transform 900ms cubic-bezier(0.22, 1.2, 0.36, 1) 180ms,
+    opacity 350ms ease-out 180ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .arman-logo[data-ready] .arman-logo__part,
-  .arman-logo[data-ready] .arman-logo__initial {
+  .arman-logo[data-ready] .arman-logo__initial,
+  .arman-logo[data-ready] .arman-logo__star,
+  .arman-logo[data-ready] .arman-logo__orbit,
+  .arman-logo[data-ready][data-collapsed] .arman-logo__star,
+  .arman-logo[data-ready][data-collapsed] .arman-logo__orbit {
     transition: none;
   }
 }
