@@ -373,7 +373,14 @@ a:not([class]) { color: var(--color-signal); }
 
   .pj-card.pj-card--wide .pj-card__side {
     margin-top: 0;
-    justify-content: flex-end;
+  }
+
+  .pj-card.pj-card--wide .pj-card__spacer {
+    order: 1;
+  }
+
+  .pj-card.pj-card--wide .pj-card__side > :last-child {
+    order: 2;
   }
 
   .pj-card.pj-card--wide .pj-tags {
@@ -387,6 +394,10 @@ a:not([class]) { color: var(--color-signal); }
 
 .pj-card__main {
   min-width: 0;
+}
+
+.pj-card__spacer {
+  flex: 1;
 }
 
 .pj-card__side {

@@ -53,18 +53,23 @@ const ProjectCard = ({ project, index, wide }: { project: Project; index: number
     <>
       <div className="pj-card__main">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'calc(var(--spacing) * 3)' }}>
-          <span style={monoLabel}>{project.num}</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'calc(var(--spacing) * 2)' }}>
-            {project.badge ? (
-              <span style={{ ...chip, color: 'var(--color-signal)', borderColor: 'var(--color-signal)' }}>
-                {project.badge}
-              </span>
-            ) : null}
-            <span
-              className={isLive ? 'status-dot' : 'status-dot status-dot--idle'}
-              title={project.status}
-            />
+          <span
+            style={{
+              ...monoLabel,
+              color: isLive ? 'var(--color-verified)' : 'var(--color-chalk-3)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 'calc(var(--spacing) * 2)',
+            }}
+          >
+            <span className={isLive ? 'status-dot' : 'status-dot status-dot--idle'} aria-hidden="true" />
+            {project.status.replace('-', ' ')}
           </span>
+          {project.badge ? (
+            <span style={{ ...chip, color: 'var(--color-signal)', borderColor: 'var(--color-signal)' }}>
+              {project.badge}
+            </span>
+          ) : null}
         </div>
 
         <h2
@@ -91,7 +96,7 @@ const ProjectCard = ({ project, index, wide }: { project: Project; index: number
       </div>
 
       <div className="pj-card__side">
-        <div style={{ flex: 1 }} />
+        <div className="pj-card__spacer" />
 
         <div className="pj-tags">
           {project.tags.slice(0, wide ? undefined : VISIBLE_TAGS).map((t) => (
