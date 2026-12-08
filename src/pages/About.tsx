@@ -1,5 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { m } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import PageMeta from '../components/seo/PageMeta';
 import { ABOUT_PAGE, SKILLS } from '../constants';
 import {
@@ -11,7 +13,7 @@ import {
   staggerContainer,
   viewport,
 } from '../lib/motion';
-import { eyebrow, monoLabel, sectionHeading } from '../lib/styles';
+import { eyebrow, monoLabel, primaryAction, sectionHeading } from '../lib/styles';
 
 const PROSE = '62ch';
 
@@ -237,6 +239,11 @@ const About = () => (
         >
           {ABOUT_PAGE.ahead}
         </m.p>
+        <m.div variants={revealBody} style={{ marginTop: 'calc(var(--spacing) * 10)' }}>
+          <Link to="/contact" style={primaryAction}>
+            {ABOUT_PAGE.aheadAction} <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </m.div>
       </div>
     </Section>
   </div>

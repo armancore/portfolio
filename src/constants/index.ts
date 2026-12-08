@@ -249,6 +249,7 @@ export const ABOUT_PAGE = {
 
   aheadEyebrow: "Where I'm going",
   aheadHeading: "The backend half, seriously",
+  aheadAction: "Get in touch",
   ahead:
     "I'm working toward a full-stack role, with the backend as the half I want to get seriously good at. I'm looking for an internship or junior position where someone more experienced reviews my work — I've learned more from one broken thing than from any tutorial.",
 
