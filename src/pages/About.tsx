@@ -13,7 +13,7 @@ import {
   staggerContainer,
   viewport,
 } from '../lib/motion';
-import { chip, eyebrow, primaryAction, sectionHeading } from '../lib/styles';
+import { eyebrow, primaryAction, sectionHeading } from '../lib/styles';
 
 const PROSE = '62ch';
 
@@ -165,7 +165,7 @@ const About = () => (
             <dd style={{ margin: 0 }}>
               <ul className="about-stack__tools">
                 {skill.tags.map((t) => (
-                  <li key={t.label} style={chip}>
+                  <li key={t.label}>
                     {t.label}
                   </li>
                 ))}

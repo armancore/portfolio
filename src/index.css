@@ -655,10 +655,12 @@ a:not([class]) { color: var(--color-signal); }
 .about-stack__tools {
   display: flex;
   flex-wrap: wrap;
-  gap: calc(var(--spacing) * 2);
+  gap: calc(var(--spacing) * 2) calc(var(--spacing) * 6);
   list-style: none;
   margin: 0;
   padding: 0;
+  font-size: var(--text-base);
+  color: var(--color-chalk-2);
 }
 
 @media (max-width: 767px) {
