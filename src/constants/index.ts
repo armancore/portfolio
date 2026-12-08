@@ -87,7 +87,11 @@ export const FOOTER_COPY = {
   blurb:
     "Full-stack web applications — the interface people use, and the authentication, data models and APIs behind it.",
   navLabel: "Footer navigation",
-  socialLabel: "Social profiles"
+  socialLabel: "Social profiles",
+  pagesHeading: "Pages",
+  socialHeading: "Elsewhere",
+  contactHeading: "Get in touch",
+  backToTop: "Back to top"
 };
 
 export const NAV_COPY = {
@@ -290,7 +294,8 @@ export const PROJECT_DETAIL = {
   viewLive: "Live demo",
   viewSource: "Source",
   notDeployed: "Not deployed yet",
-  privateSource: "Private client code"
+  privateSource: "Private client code",
+  factsLabel: "Project details"
 };
 
 export const NOT_FOUND_COPY = {
@@ -410,7 +415,7 @@ export const PROJECTS: Project[] = [
     slug: "trilearn",
     title: "TriLearn",
     description: "Self-hosted college management system with role-based access: admissions, QR attendance, marks, assignments, live notices and a student mobile app.",
-    longDescription: "TriLearn is a student learning and management platform I am currently building for schools and colleges. It supports three core roles, administrators, instructors, and students, with a modern full-stack architecture using React, Vite, Node.js, Express, PostgreSQL, Prisma, JWT auth, Zod validation, and GitHub Actions for CI.",
+    longDescription: "TriLearn is a self-hosted college management system for semester-based colleges. It covers admissions, enrollment, QR attendance, marks, assignments, notices and real-time notifications, with a React web app for staff and an Expo mobile app for students, built on Node.js, Express, PostgreSQL and Redis.",
     tags: [
       { label: "React" },
       { label: "Node.js" },

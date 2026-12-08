@@ -1,8 +1,8 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Github, Linkedin, Facebook, Instagram } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Download, Github, Linkedin, Facebook, Instagram } from 'lucide-react';
 import { m } from 'motion/react';
-import { NAV_LINKS, SOCIAL_LINKS, PERSONAL_INFO, FOOTER_COPY, RESUME } from '../../constants';
+import { NAV_COPY, NAV_LINKS, SOCIAL_LINKS, PERSONAL_INFO, FOOTER_COPY, RESUME } from '../../constants';
+import ArmanLogo from './ArmanLogo';
 import { STAGGER, revealBody, staggerContainer, viewport } from '../../lib/motion';
 
 const iconMap = {
@@ -10,6 +10,11 @@ const iconMap = {
   Linkedin,
   Facebook,
   Instagram,
+};
+
+const scrollToTop = () => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
 };
 
 const Footer = () => {
@@ -24,30 +29,29 @@ const Footer = () => {
         whileInView="show"
         viewport={viewport}
       >
-        <div className="footer-top">
-          <m.div variants={revealBody} className="footer-identity">
+        <m.div variants={revealBody} className="footer-top">
+          <div className="footer-identity">
             <Link to="/" className="footer-wordmark">
-              {PERSONAL_INFO.name}
-
-              <span className="footer-wordmark__stop">.</span>
+              {/* Never folds into the orbit: the footer is always reached by scrolling. */}
+              <ArmanLogo name={NAV_COPY.wordmark} collapseAfter={Infinity} />
             </Link>
-
             <p className="footer-blurb">{FOOTER_COPY.blurb}</p>
-          </m.div>
+          </div>
 
-          <m.div variants={revealBody} className="footer-stacks">
-            <nav className="footer-stack" aria-label={FOOTER_COPY.navLabel}>
+          <nav aria-label={FOOTER_COPY.navLabel}>
+            <p className="footer-heading">{FOOTER_COPY.pagesHeading}</p>
+            <div className="footer-stack">
               {NAV_LINKS.map((link) => (
                 <Link key={link.path} to={link.path} className="footer-link">
                   {link.label}
                 </Link>
               ))}
-              <a href={RESUME.file} download={RESUME.downloadName} className="footer-link">
-                {RESUME.download}
-              </a>
-            </nav>
+            </div>
+          </nav>
 
-            <nav className="footer-stack" aria-label={FOOTER_COPY.socialLabel}>
+          <nav aria-label={FOOTER_COPY.socialLabel}>
+            <p className="footer-heading">{FOOTER_COPY.socialHeading}</p>
+            <div className="footer-stack">
               {SOCIAL_LINKS.map((social) => {
                 const Icon = iconMap[social.icon as keyof typeof iconMap];
 
@@ -61,34 +65,36 @@ const Footer = () => {
                   >
                     {Icon ? <Icon size={14} strokeWidth={1.5} aria-hidden="true" /> : null}
                     {social.label}
-
-                    <ArrowUpRight
-                      className="footer-link__out"
-                      size={12}
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
+                    <ArrowUpRight className="footer-link__out" size={12} strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 );
               })}
-            </nav>
-          </m.div>
-        </div>
+            </div>
+          </nav>
 
-        <m.p variants={revealBody} className="footer-contact">
-          <a href={`mailto:${PERSONAL_INFO.email}`} className="footer-email">
-            {PERSONAL_INFO.email}
-          </a>
-          <span aria-hidden="true" className="footer-contact__sep">
-            ·
-          </span>
-          <span>{PERSONAL_INFO.location}</span>
-        </m.p>
+          <div className="footer-col--contact">
+            <p className="footer-heading">{FOOTER_COPY.contactHeading}</p>
+            <div className="footer-stack">
+              <a href={`mailto:${PERSONAL_INFO.email}`} className="footer-email">
+                {PERSONAL_INFO.email}
+              </a>
+              <p className="footer-place">{PERSONAL_INFO.location}</p>
+              <a href={RESUME.file} download={RESUME.downloadName} className="footer-link">
+                <Download size={14} strokeWidth={1.5} aria-hidden="true" />
+                {RESUME.download}
+              </a>
+            </div>
+          </div>
+        </m.div>
 
         <m.div variants={revealBody} className="footer-baseline">
           <p>
             © {year} {PERSONAL_INFO.name}
           </p>
+          <button type="button" className="footer-top-link" onClick={scrollToTop}>
+            {FOOTER_COPY.backToTop}
+            <ArrowUp size={12} strokeWidth={1.5} aria-hidden="true" />
+          </button>
         </m.div>
       </m.div>
     </footer>
