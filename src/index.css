@@ -344,6 +344,8 @@ a:not([class]) { color: var(--color-signal); }
 
   .contact-split__direct {
     grid-column: 9 / span 4;
+    /* Lines "Direct" up with the form card's heading, inside its padding and border. */
+    padding-top: calc(var(--spacing) * 8 + 1px);
   }
 }
 

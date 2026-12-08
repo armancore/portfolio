@@ -1,9 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { m } from 'motion/react';
-import { ArrowRight, Download } from 'lucide-react';
 import PageMeta from '../components/seo/PageMeta';
-import { ABOUT_PAGE, RESUME, SKILLS } from '../constants';
+import { ABOUT_PAGE, SKILLS } from '../constants';
 import {
   STAGGER,
   revealBody,
@@ -13,7 +11,7 @@ import {
   staggerContainer,
   viewport,
 } from '../lib/motion';
-import { eyebrow, monoLabel, primaryAction, secondaryAction, sectionHeading } from '../lib/styles';
+import { eyebrow, monoLabel, sectionHeading } from '../lib/styles';
 
 const PROSE = '62ch';
 
@@ -135,6 +133,23 @@ const About = () => (
       )}
     </Section>
 
+    <Section pad={14}>
+      <m.p variants={revealBody} style={{ ...eyebrow, marginBottom: 'calc(var(--spacing) * 4)' }}>
+        {ABOUT_PAGE.timelineLabel}
+      </m.p>
+      <m.ol variants={revealBody} className="about-tape" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        {ABOUT_PAGE.timeline.map((stop) => (
+          <li
+            key={stop.year}
+            className={`about-tape__stop${'now' in stop && stop.now ? ' about-tape__stop--now' : ''}`}
+          >
+            <span className="about-tape__year">{stop.year}</span>
+            <span className="about-tape__label">{stop.label}</span>
+          </li>
+        ))}
+      </m.ol>
+    </Section>
+
     <Section pad={18}>
       <m.p variants={revealBody} style={eyebrow}>
         {ABOUT_PAGE.skillsEyebrow}
@@ -223,50 +238,6 @@ const About = () => (
           {ABOUT_PAGE.ahead}
         </m.p>
       </div>
-    </Section>
-
-    <Section pad={14}>
-      <m.p variants={revealBody} style={{ ...eyebrow, marginBottom: 'calc(var(--spacing) * 4)' }}>
-        {ABOUT_PAGE.timelineLabel}
-      </m.p>
-      <m.ol variants={revealBody} className="about-tape" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-        {ABOUT_PAGE.timeline.map((stop) => (
-          <li
-            key={stop.year}
-            className={`about-tape__stop${'now' in stop && stop.now ? ' about-tape__stop--now' : ''}`}
-          >
-            <span className="about-tape__year">{stop.year}</span>
-            <span className="about-tape__label">{stop.label}</span>
-          </li>
-        ))}
-      </m.ol>
-    </Section>
-
-    <Section pad={22}>
-      <m.p variants={revealBody} style={eyebrow}>
-        {ABOUT_PAGE.ctaEyebrow}
-      </m.p>
-      <Heading>{ABOUT_PAGE.ctaHeading}</Heading>
-
-      <m.div
-        variants={revealBody}
-        style={{
-          marginTop: 'calc(var(--spacing) * 8)',
-          display: 'flex',
-          gap: 'calc(var(--spacing) * 3)',
-          flexWrap: 'wrap',
-        }}
-      >
-        <Link to="/contact" style={primaryAction}>
-          {ABOUT_PAGE.ctaContact} <ArrowRight size={14} />
-        </Link>
-        <Link to="/projects" style={secondaryAction}>
-          {ABOUT_PAGE.ctaProjects} <ArrowRight size={14} />
-        </Link>
-        <a href={RESUME.file} download={RESUME.downloadName} style={secondaryAction}>
-          {RESUME.download} <Download size={14} />
-        </a>
-      </m.div>
     </Section>
   </div>
 );

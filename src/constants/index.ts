@@ -111,7 +111,8 @@ export const RESUME = {
   downloadName: "Arman-Khan-Resume.pdf",
   download: "Download resume",
   contactLabel: "Resume (PDF)",
-  contactSublabel: "One page · download",
+  contactSublabel: "One page",
+  contactDownload: "Download PDF",
   view: "View in browser"
 };
 
@@ -184,7 +185,8 @@ export const CONTACT_PAGE = {
   eyebrow: "Contact",
   heading: "Get in touch",
   intro:
-    "The form goes straight to my inbox and I reply within a day. If you'd rather email me directly, the address is on the right.",
+    "The form goes straight to my inbox and I reply within a day.",
+  introEmail: "You can also email me at",
   directHeading: "Direct",
   alsoOn: "Also on"
 };
@@ -259,11 +261,6 @@ export const ABOUT_PAGE = {
     { year: "2026", label: "Backend systems" },
     { year: "Jul 2026", label: "Full-stack with Next.js", now: true }
   ],
-
-  ctaEyebrow: "Next",
-  ctaHeading: "Tell me what you're building",
-  ctaContact: "Get in touch",
-  ctaProjects: "See the projects"
 };
 
 export const PROJECTS_PAGE = {
