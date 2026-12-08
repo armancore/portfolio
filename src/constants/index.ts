@@ -154,6 +154,7 @@ export const HOME_PAGE = {
   skillsCta: "Full skills breakdown",
   workEyebrow: "Featured work",
   workHeading: "Things I have built",
+  workDetails: "Details",
   workCta: "All projects",
   ctaEyebrow: "Let's work together",
   ctaHeading: "Hiring an intern or junior developer?",
