@@ -175,9 +175,9 @@ export const TECH_STACK: { icon: string; label: string }[] = [
 ];
 
 export const BENTO_SKILLS: { icon: string; title: string; desc: string }[] = [
-  { icon: "Layers", title: "Frontend", desc: "React, Next.js and Tailwind CSS — responsive, pixel-perfect interfaces." },
-  { icon: "Cpu", title: "Backend", desc: "Node.js, Express, PostgreSQL and Prisma — REST APIs with JWT auth." },
-  { icon: "Globe", title: "Networking", desc: "TCP/IP, DNS, Linux and cybersecurity fundamentals." },
+  { icon: "Layers", title: "Frontend", desc: "React, Next.js and Tailwind CSS for the web, and Expo for mobile apps." },
+  { icon: "Cpu", title: "Backend", desc: "Node.js and Express, Django REST Framework and Flask, backed by PostgreSQL, Prisma and Redis." },
+  { icon: "Globe", title: "Networking", desc: "TCP/IP, DNS and DHCP, Linux and security fundamentals from my degree." },
   { icon: "Code2", title: "Languages", desc: "JavaScript, TypeScript and Python." }
 ];
 

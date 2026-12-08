@@ -256,12 +256,6 @@ a:not([class]) { color: var(--color-signal); }
   padding-left: calc(var(--spacing) * 5);
 }
 
-.home-band__index {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--color-chalk-3);
-}
-
 @media (max-width: 1023px) {
   .home-band {
     grid-template-columns: repeat(2, minmax(0, 1fr));

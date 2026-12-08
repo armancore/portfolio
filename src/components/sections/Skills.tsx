@@ -38,16 +38,13 @@ const Skills = () => (
       <div className="home-band">
         {BENTO_SKILLS.map((s, i) => (
           <m.div key={s.title} variants={revealCard(i)} className="home-band__cell">
-            <span className="home-band__index" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
             <h3
               style={{
                 fontFamily: 'var(--font-display)',
                 fontWeight: 700,
                 fontSize: 'var(--text-lg)',
                 color: 'var(--color-chalk)',
-                margin: 'calc(var(--spacing) * 3) 0 calc(var(--spacing) * 2)',
+                margin: '0 0 calc(var(--spacing) * 2)',
               }}
             >
               {s.title}
