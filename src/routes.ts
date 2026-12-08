@@ -176,9 +176,24 @@ const APPLICATION_CATEGORY: Record<string, string> = {
   tooling: 'DeveloperApplication',
 };
 
+// Search titles say what each project is, not just its name. Kept under 60 characters with the suffix.
+const PROJECT_SEARCH_TITLES: Record<string, string> = {
+  trilearn: 'TriLearn — College Management System',
+  'sajilo-bus-ticketing': 'Sajilo — Bus Booking with Django & eSewa',
+  kiteen: 'Kiteen Nepal — Next.js Online Store',
+  'weather-intelligence-platform': 'Weather Intelligence Platform (React)',
+  'movie-rating-discovery-app': 'Movie Rating & Discovery App (React, TMDB)',
+  'typing-test': 'Typing Test — WPM & Accuracy Tracker',
+  'nepal-patra': 'Nepal Patra — Nepali News Reader App',
+  'expense-tracker': 'Expense Tracker with Budgets in NPR',
+  articlehub: 'ArticleHub — Flask Blog Platform',
+  'taskflow-kanban-manager': 'TaskFlow — Drag-and-Drop Kanban Board',
+  portfolio: 'Portfolio Site Built with React & Vite',
+};
+
 export const PROJECT_ROUTES: RouteMeta[] = PROJECTS.filter((p) => p.slug).map((p) => ({
   path: `/projects/${p.slug}`,
-  title: `${p.title} | Arman Khan`,
+  title: `${PROJECT_SEARCH_TITLES[p.slug!] ?? p.title} | Arman Khan`,
   shareTitle: `${p.title} — ${p.type} project by Arman Khan`,
   description: p.description,
   file: `projects/${p.slug}.html`,
