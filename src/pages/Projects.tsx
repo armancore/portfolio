@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { m } from 'motion/react';
-import { ArrowRight, ArrowUpRight, ExternalLink, Github } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ExternalLink, Github } from 'lucide-react';
 import PageMeta from '../components/seo/PageMeta';
 import { PROJECTS, PROJECTS_PAGE } from '../constants';
 import type { Project, ProjectStatus, ProjectType } from '../constants';
@@ -19,22 +19,22 @@ import { chip, eyebrow, monoLabel } from '../lib/styles';
 
 const MotionLink = m.create(Link);
 
-const STACK_AXIS_SIZE = 5;
 const VISIBLE_TAGS = 3;
+
+// "React 19" and "React Router" both count as React; "Django REST" counts as Django.
+const usesStack = (p: Project, stack: string) =>
+  p.tags.some((t) => t.label.toLowerCase().startsWith(stack.toLowerCase()));
 
 const typeAxis = [...new Set(PROJECTS.map((p) => p.type))] as ProjectType[];
 
 const statusAxis = [...new Set(PROJECTS.map((p) => p.status))] as ProjectStatus[];
 
-const stackAxis = (() => {
-  const counts = new Map<string, number>();
-  PROJECTS.forEach((p) => p.tags.forEach((t) => counts.set(t.label, (counts.get(t.label) ?? 0) + 1)));
-  return [...counts.entries()]
-    .filter(([, n]) => n > 1 && n < PROJECTS.length - 1)
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, STACK_AXIS_SIZE)
-    .map(([label]) => label);
-})();
+const stackAxis = PROJECTS_PAGE.stackFilters.filter((s) => PROJECTS.some((p) => usesStack(p, s)));
+
+const typeName = (t: ProjectType) => (PROJECTS_PAGE.typeNames as Record<string, string>)[t] ?? t;
+
+const fill = (template: string, values: Record<string, number>) =>
+  template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 
 const toggle = <T,>(set: Set<T>, value: T) => {
   const next = new Set(set);
@@ -43,7 +43,7 @@ const toggle = <T,>(set: Set<T>, value: T) => {
   return next;
 };
 
-const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
+const ProjectCard = ({ project, index, wide }: { project: Project; index: number; wide: boolean }) => {
   const extra = project.tags.length - VISIBLE_TAGS;
   const detailHref = project.slug ? `/projects/${project.slug}` : null;
   const externalHref = project.liveUrl ?? project.githubUrl;
@@ -51,93 +51,97 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
 
   const body = (
     <>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'calc(var(--spacing) * 3)' }}>
-        <span style={monoLabel}>{project.num}</span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'calc(var(--spacing) * 2)' }}>
-          {project.badge ? (
-            <span style={{ ...chip, color: 'var(--color-signal)', borderColor: 'var(--color-signal)' }}>
-              {project.badge}
-            </span>
-          ) : null}
-          <span
-            className={isLive ? 'status-dot' : 'status-dot status-dot--idle'}
-            title={project.status}
-          />
-        </span>
+      <div className="pj-card__main">
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'calc(var(--spacing) * 3)' }}>
+          <span style={monoLabel}>{project.num}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'calc(var(--spacing) * 2)' }}>
+            {project.badge ? (
+              <span style={{ ...chip, color: 'var(--color-signal)', borderColor: 'var(--color-signal)' }}>
+                {project.badge}
+              </span>
+            ) : null}
+            <span
+              className={isLive ? 'status-dot' : 'status-dot status-dot--idle'}
+              title={project.status}
+            />
+          </span>
+        </div>
+
+        <h2
+          className="pj-clamp-2"
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 700,
+            fontSize: 'var(--text-lg)',
+            color: 'var(--color-chalk)',
+            lineHeight: 1.3,
+            minHeight: '2.6em',
+            margin: 'calc(var(--spacing) * 4) 0 calc(var(--spacing) * 2)',
+          }}
+        >
+          {project.title}
+        </h2>
+
+        <p
+          className="pj-clamp-4"
+          style={{ fontSize: 'var(--text-sm)', color: 'var(--color-chalk-2)', lineHeight: 1.7, margin: 0 }}
+        >
+          {project.description}
+        </p>
       </div>
 
-      <h2
-        className="pj-clamp-2"
-        style={{
-          fontFamily: 'var(--font-display)',
-          fontWeight: 700,
-          fontSize: 'var(--text-lg)',
-          color: 'var(--color-chalk)',
-          lineHeight: 1.3,
-          minHeight: '2.6em',
-          margin: 'calc(var(--spacing) * 4) 0 calc(var(--spacing) * 2)',
-        }}
-      >
-        {project.title}
-      </h2>
+      <div className="pj-card__side">
+        <div style={{ flex: 1 }} />
 
-      <p
-        className="pj-clamp-4"
-        style={{ fontSize: 'var(--text-sm)', color: 'var(--color-chalk-2)', lineHeight: 1.7, margin: 0 }}
-      >
-        {project.description}
-      </p>
-
-      <div style={{ flex: 1, minHeight: 'calc(var(--spacing) * 5)' }} />
-
-      <div className="pj-tags">
-        {project.tags.slice(0, VISIBLE_TAGS).map((t) => (
-          <span key={t.label} style={chip}>
-            {t.label}
-          </span>
-        ))}
-        {extra > 0 ? <span style={{ ...chip, color: 'var(--color-chalk-3)' }}>+{extra}</span> : null}
-      </div>
-
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 'calc(var(--spacing) * 3)',
-          borderTop: '1px solid var(--color-rule)',
-          paddingTop: 'calc(var(--spacing) * 4)',
-          marginTop: 'calc(var(--spacing) * 4)',
-        }}
-      >
-        {project.liveUrl ? (
-          <span
-            style={{
-              ...monoLabel,
-              color: 'var(--color-verified)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 'calc(var(--spacing) * 1.5)',
-            }}
-          >
-            {PROJECTS_PAGE.viewLive} <ExternalLink size={11} />
-          </span>
-        ) : (
-          <span style={monoLabel}>{PROJECTS_PAGE.viewPending}</span>
-        )}
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'calc(var(--spacing) * 2)' }}>
-          {project.githubUrl ? (
-            <span style={{ ...monoLabel, display: 'inline-flex', alignItems: 'center' }}>
-              <Github size={12} />
+        <div className="pj-tags">
+          {project.tags.slice(0, wide ? undefined : VISIBLE_TAGS).map((t) => (
+            <span key={t.label} style={chip}>
+              {t.label}
             </span>
-          ) : null}
+          ))}
+          {!wide && extra > 0 ? <span style={{ ...chip, color: 'var(--color-chalk-3)' }}>+{extra}</span> : null}
+        </div>
 
-          {detailHref ? (
-            <ArrowRight className="pj-card__go" size={13} aria-hidden="true" />
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 'calc(var(--spacing) * 3)',
+            borderTop: '1px solid var(--color-rule)',
+            paddingTop: 'calc(var(--spacing) * 4)',
+            marginTop: 'calc(var(--spacing) * 4)',
+          }}
+        >
+          {project.liveUrl ? (
+            <span
+              style={{
+                ...monoLabel,
+                color: 'var(--color-verified)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 'calc(var(--spacing) * 1.5)',
+              }}
+            >
+              {PROJECTS_PAGE.viewLive} <ExternalLink size={11} />
+            </span>
           ) : (
-            <ArrowUpRight className="pj-card__go" size={13} aria-hidden="true" />
+            <span style={monoLabel}>{PROJECTS_PAGE.viewPending}</span>
           )}
-        </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'calc(var(--spacing) * 2)' }}>
+            {project.githubUrl ? (
+              <span style={{ ...monoLabel, display: 'inline-flex', alignItems: 'center' }}>
+                <Github size={12} />
+              </span>
+            ) : null}
+
+            {detailHref ? (
+              <ArrowRight className="pj-card__go" size={13} aria-hidden="true" />
+            ) : (
+              <ArrowUpRight className="pj-card__go" size={13} aria-hidden="true" />
+            )}
+          </span>
+        </div>
       </div>
     </>
   );
@@ -150,7 +154,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
       transition: { duration: DURATION.enter, ease: EASE, delay: Math.min(index, 5) * STAGGER.tight },
     },
     viewport,
-    className: 'panel pj-card',
+    className: wide ? 'panel pj-card pj-card--wide' : 'panel pj-card',
   };
 
   if (detailHref) {
@@ -182,7 +186,7 @@ const Projects = () => {
       PROJECTS.filter((p) => {
         if (types.size && !types.has(p.type)) return false;
         if (statuses.size && !statuses.has(p.status)) return false;
-        if (stacks.size && !p.tags.some((t) => stacks.has(t.label))) return false;
+        if (stacks.size && ![...stacks].some((s) => usesStack(p, s))) return false;
         return true;
       }),
     [types, stacks, statuses]
@@ -197,7 +201,7 @@ const Projects = () => {
     ) => {
       if (t.size && !t.has(p.type)) return false;
       if (s.size && !s.has(p.status)) return false;
-      if (st.size && !p.tags.some((tag) => st.has(tag.label))) return false;
+      if (st.size && ![...st].some((stack) => usesStack(p, stack))) return false;
       return true;
     };
 
@@ -279,8 +283,16 @@ const Projects = () => {
           />
 
           <div className="pj-filters">
-            <div className="pj-axis">
-              <span className="pj-axis__label">{PROJECTS_PAGE.typeAxisLabel}</span>
+            <div className="pj-axis" role="group" aria-label={PROJECTS_PAGE.typeAxisLabel}>
+              <span className="pj-axis__label" aria-hidden="true">{PROJECTS_PAGE.typeAxisLabel}</span>
+              <button
+                type="button"
+                className="pj-toggle"
+                aria-pressed={types.size === 0}
+                onClick={() => setTypes(new Set())}
+              >
+                {PROJECTS_PAGE.allLabel}
+              </button>
               {typeAxis.map((t) => {
                 const n = countFor.type(t);
                 const on = types.has(t);
@@ -294,14 +306,23 @@ const Projects = () => {
                     title={!on && n === 0 ? PROJECTS_PAGE.noMatchHint : undefined}
                     onClick={() => setTypes((prev) => toggle(prev, t))}
                   >
-                    {t}
+                    {on ? <Check size={13} aria-hidden="true" /> : null}
+                    {typeName(t)}
                   </button>
                 );
               })}
             </div>
 
-            <div className="pj-axis">
-              <span className="pj-axis__label">{PROJECTS_PAGE.stackAxisLabel}</span>
+            <div className="pj-axis" role="group" aria-label={PROJECTS_PAGE.stackAxisLabel}>
+              <span className="pj-axis__label" aria-hidden="true">{PROJECTS_PAGE.stackAxisLabel}</span>
+              <button
+                type="button"
+                className="pj-toggle"
+                aria-pressed={stacks.size === 0}
+                onClick={() => setStacks(new Set())}
+              >
+                {PROJECTS_PAGE.allLabel}
+              </button>
               {stackAxis.map((s) => {
                 const n = countFor.stack(s);
                 const on = stacks.has(s);
@@ -315,6 +336,7 @@ const Projects = () => {
                     title={!on && n === 0 ? PROJECTS_PAGE.noMatchHint : undefined}
                     onClick={() => setStacks((prev) => toggle(prev, s))}
                   >
+                    {on ? <Check size={13} aria-hidden="true" /> : null}
                     {s}
                   </button>
                 );
@@ -322,8 +344,16 @@ const Projects = () => {
             </div>
 
             {statusAxis.length > 1 ? (
-              <div className="pj-axis">
-                <span className="pj-axis__label">{PROJECTS_PAGE.statusAxisLabel}</span>
+              <div className="pj-axis" role="group" aria-label={PROJECTS_PAGE.statusAxisLabel}>
+                <span className="pj-axis__label" aria-hidden="true">{PROJECTS_PAGE.statusAxisLabel}</span>
+                <button
+                  type="button"
+                  className="pj-toggle"
+                  aria-pressed={statuses.size === 0}
+                  onClick={() => setStatuses(new Set())}
+                >
+                  {PROJECTS_PAGE.allLabel}
+                </button>
                 {statusAxis.map((s) => {
                   const n = countFor.status(s);
                   const on = statuses.has(s);
@@ -337,6 +367,7 @@ const Projects = () => {
                       title={!on && n === 0 ? PROJECTS_PAGE.noMatchHint : undefined}
                       onClick={() => setStatuses((prev) => toggle(prev, s))}
                     >
+                      {on ? <Check size={13} aria-hidden="true" /> : null}
                       {s}
                     </button>
                   );
@@ -345,20 +376,14 @@ const Projects = () => {
             ) : null}
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 'calc(var(--spacing) * 4)',
-              margin: 'calc(var(--spacing) * 6) 0 calc(var(--spacing) * 8)',
-            }}
-          >
-            <p style={monoLabel} aria-live="polite">
-              {filtered.length} {PROJECTS_PAGE.countSuffix}
+          <div className="pj-results">
+            <p style={{ margin: 0 }} aria-live="polite">
+              {active
+                ? fill(PROJECTS_PAGE.countSome, { shown: filtered.length, total: PROJECTS.length })
+                : fill(PROJECTS_PAGE.countAll, { total: PROJECTS.length })}
             </p>
-
             {active ? (
-              <button type="button" className="pj-toggle" onClick={reset}>
+              <button type="button" className="pj-clear" onClick={reset}>
                 {PROJECTS_PAGE.resetLabel}
               </button>
             ) : null}
@@ -367,7 +392,12 @@ const Projects = () => {
           {filtered.length > 0 ? (
             <div className="pj-grid">
               {filtered.map((p, i) => (
-                <ProjectCard key={p.id} project={p} index={i} />
+                <ProjectCard
+                  key={p.id}
+                  project={p}
+                  index={i}
+                  wide={filtered.length % 2 === 1 && i === filtered.length - 1}
+                />
               ))}
             </div>
           ) : (
@@ -386,7 +416,7 @@ const Projects = () => {
               >
                 {PROJECTS_PAGE.emptyBody}
               </p>
-              <button type="button" className="pj-toggle" onClick={reset}>
+              <button type="button" className="pj-clear" onClick={reset}>
                 {PROJECTS_PAGE.resetLabel}
               </button>
             </div>

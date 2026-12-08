@@ -276,12 +276,17 @@ export const PROJECTS_PAGE = {
   typeAxisLabel: "Type",
   stackAxisLabel: "Stack",
   statusAxisLabel: "Status",
-  resetLabel: "Reset",
-  countSuffix: "shown",
+  allLabel: "All",
+  typeNames: { "full-stack": "Full-stack", API: "API", tooling: "Tooling" },
+  // Matched against each project's tags, ignoring version numbers ("React 19" counts as React).
+  stackFilters: ["React", "Next.js", "Node.js", "Django", "Flask", "PostgreSQL", "TypeScript"],
+  resetLabel: "Clear filters",
+  countAll: "Showing all {total} projects",
+  countSome: "Showing {shown} of {total} projects",
   noMatchHint: "No projects match this with your current filters",
 
-  emptyHeading: "No match",
-  emptyBody: "Nothing matches every filter at once. Loosen one, or reset."
+  emptyHeading: "No projects match",
+  emptyBody: "Nothing matches every filter at once. Turn one off, or clear them all."
 };
 
 export const PROJECT_DETAIL = {
@@ -324,10 +329,11 @@ export const SKILLS: Skill[] = [
     icon: "Monitor",
     description: "Building responsive, performant user interfaces with modern frameworks.",
     tags: [
-      { label: "React 19" },
+      { label: "React" },
       { label: "Next.js" },
-      { label: "TypeScript" },
-      { label: "Tailwind CSS" }
+      { label: "React Router" },
+      { label: "Tailwind CSS" },
+      { label: "Expo" }
     ]
   },
   {
@@ -338,7 +344,8 @@ export const SKILLS: Skill[] = [
     tags: [
       { label: "Node.js" },
       { label: "Express" },
-      { label: "Django REST" },
+      { label: "Django REST Framework" },
+      { label: "Flask" },
       { label: "Socket.IO" },
       { label: "REST APIs" },
       { label: "JWT auth" }
@@ -352,6 +359,7 @@ export const SKILLS: Skill[] = [
     tags: [
       { label: "PostgreSQL" },
       { label: "Prisma" },
+      { label: "SQLAlchemy" },
       { label: "Redis" }
     ]
   },
@@ -376,7 +384,9 @@ export const SKILLS: Skill[] = [
       { label: "GitHub Actions" },
       { label: "Docker" },
       { label: "Vite" },
-      { label: "ESLint" }
+      { label: "ESLint" },
+      { label: "Vercel" },
+      { label: "Render" }
     ]
   },
   {

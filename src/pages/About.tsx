@@ -13,7 +13,7 @@ import {
   staggerContainer,
   viewport,
 } from '../lib/motion';
-import { eyebrow, monoLabel, primaryAction, sectionHeading } from '../lib/styles';
+import { chip, eyebrow, primaryAction, sectionHeading } from '../lib/styles';
 
 const PROSE = '62ch';
 
@@ -157,27 +157,20 @@ const About = () => (
         {ABOUT_PAGE.skillsEyebrow}
       </m.p>
       <Heading>{ABOUT_PAGE.skillsHeading}</Heading>
-      <Rule />
 
-      <dl style={{ margin: 0 }}>
+      <dl className="about-stack">
         {SKILLS.map((skill, i) => (
-          <m.div key={skill.id} variants={revealCard(i)} className="about-spec-row">
-            <dt style={monoLabel}>{skill.title}</dt>
-            <dd
-              className="about-spec-row__values"
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 'var(--text-sm)',
-                color: 'var(--color-chalk-2)',
-                lineHeight: 1.7,
-                margin: 0,
-              }}
-            >
-              {skill.tags.map((t) => t.label).join(' · ')}
+          <m.div key={skill.id} variants={revealCard(i)} className="about-stack__row">
+            <dt className="about-stack__area">{skill.title}</dt>
+            <dd style={{ margin: 0 }}>
+              <ul className="about-stack__tools">
+                {skill.tags.map((t) => (
+                  <li key={t.label} style={chip}>
+                    {t.label}
+                  </li>
+                ))}
+              </ul>
             </dd>
-            <span style={{ ...monoLabel, textAlign: 'right' }} aria-hidden="true">
-              {String(skill.tags.length).padStart(2, '0')}
-            </span>
           </m.div>
         ))}
       </dl>
@@ -188,9 +181,8 @@ const About = () => (
         {ABOUT_PAGE.workEyebrow}
       </m.p>
       <Heading>{ABOUT_PAGE.workHeading}</Heading>
-      <Rule />
 
-      <div>
+      <div style={{ marginTop: 'calc(var(--spacing) * 10)' }}>
         {ABOUT_PAGE.values.map((v, i) => (
           <m.div key={v.title} variants={revealCard(i)} className="about-numbered-row">
             <span className="about-numbered-row__index" aria-hidden="true">
