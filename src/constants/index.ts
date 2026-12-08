@@ -220,17 +220,17 @@ export const CONTACT_FORM_COPY = {
 
 export const ABOUT_PAGE = {
   eyebrow: "Who I am",
-  heading: "About",
+  heading: "About Arman Khan",
   intro:
     "I'm Arman Khan, from Damak and now building software in Kathmandu. Full-stack web applications — React, Next.js, Node.js, PostgreSQL. The interface people use, and the systems behind it.",
 
   storyEyebrow: "How I got here",
   storyHeading: "From +2 Science to the invisible half",
   storyEmphasisIndex: 2,
-  storyEmphasisMarker: "01 — the week that changed how I build",
+  storyEmphasisMarker: "The week that changed how I build",
   story: [
     "I finished +2 Science at Damak Multiple Campus, then moved to Kathmandu in 2024 for a Bachelor of Information Technology (Hons.) at Texas College of Management and IT. My degree covers software engineering, networking, cybersecurity, databases and research methodology, and I've kept the networking and security side alongside the web work rather than dropping it.",
-    "I started on the frontend with React, Vite and Tailwind, shipped my first project in 2025, and went full-stack that December — Node, Express, Prisma, PostgreSQL — by building real projects rather than following tutorials. In 2026 I added Next.js the same way. Eleven are live now. The largest is TriLearn, a student learning platform with separate admin, instructor and student roles, which sounded simple until I had to decide what each of them was allowed to do.",
+    "I started on the frontend with React, Vite and Tailwind, shipped my first project in 2025, and went full-stack that December — Node, Express, Prisma, PostgreSQL — by building real projects rather than following tutorials. In 2026 I added Next.js the same way. Eleven are live now. The largest is TriLearn, a college management system with five roles, from admin to the gatekeeper scanning student IDs, which sounded simple until I had to decide what each of them was allowed to see.",
     "One bug there took me a week to find. My password reset let anyone reset anyone's password, because the reset token wasn't tied to the account that requested it. Nothing crashed and no test failed. It worked exactly as written, and what was written was wrong. Deployment taught me the same lesson from the other side: code that runs on my machine is not the same as code that runs.",
     "That's why I care about the invisible half — authentication, data modelling, APIs that hold up when the input is wrong. The interface is what people see; the reasons it doesn't break are what interest me."
   ],
@@ -658,7 +658,7 @@ export const TIMELINE: TimelineEntry[] = [
     year: "2026–Present",
     title: "Modern Backend Systems",
     org: "Self-Study",
-    description: "Currently building TriLearn, a student learning and management platform with separate administration, instructor, and student roles using React, Node.js, Express, PostgreSQL, Prisma, and JWT-based authentication.",
+    description: "Built TriLearn, a self-hosted college management system with five roles, using React, Node.js, Express, PostgreSQL, Prisma and JWT authentication, plus an Expo app for students.",
     tags: [
       { label: "Prisma" },
       { label: "Express" },
