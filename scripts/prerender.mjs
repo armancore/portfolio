@@ -32,7 +32,7 @@ const applyMeta = (html, route, origin) => {
 
   if (route.noindex) {
     out = out.replace(/\s*<link\s+rel="canonical"[^>]*>/i, '');
-    out = out.replace(/<title>/i, '<meta name="robots" content="noindex, follow" />\n  <title>');
+    out = setMeta(out, 'name', 'robots', 'noindex, follow');
   } else {
     out = out.replace(
       /(<link\s+rel="canonical"[^>]*?href=")[^"]*(")/i,
@@ -124,11 +124,14 @@ const main = async () => {
     console.log(`  prerendered ${route.path.padEnd(10)} -> dist/${route.file} (${kb} kB)`);
   }
 
-  const indexable = ROUTES.filter((r) => r.file && r.path !== '/404');
+  const indexable = ROUTES.filter((r) => r.file && !r.noindex);
+  const lastmod = new Date().toISOString().slice(0, 10);
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...indexable.map((r) => `  <url><loc>${SITE_ORIGIN}${r.path === '/' ? '/' : r.path}</loc></url>`),
+    ...indexable.map(
+      (r) => `  <url><loc>${SITE_ORIGIN}${r.path === '/' ? '/' : r.path}</loc><lastmod>${lastmod}</lastmod></url>`
+    ),
     '</urlset>',
     '',
   ].join(String.fromCharCode(10));
