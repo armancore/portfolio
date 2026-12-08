@@ -295,7 +295,7 @@ a:not([class]) { color: var(--color-signal); }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--spacing) * 5);
-  align-items: start;
+  align-items: stretch;
 }
 
 .home-pair__lead,

@@ -190,7 +190,6 @@ const ContactFormFields = ({ formId }: { formId: string }) => {
             )}
           </button>
 
-          <p className="text-chalk-3 text-xs text-center mt-4">{CONTACT_FORM_COPY.responseNote}</p>
         </form>
       </div>
     </m.div>

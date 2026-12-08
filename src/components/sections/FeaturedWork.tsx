@@ -19,7 +19,7 @@ const FeaturedWork = () => {
         justifyContent: 'space-between',
         borderTop: '1px solid var(--color-rule)',
         paddingTop: 'calc(var(--spacing) * 4)',
-        marginTop: 'calc(var(--spacing) * 5)',
+        marginTop: 'auto',
         gap: 'calc(var(--spacing) * 3)',
       }}
     >
@@ -106,74 +106,44 @@ const FeaturedWork = () => {
         </div>
 
         <div className="home-pair">
-          <m.article variants={revealCard(0)} className="home-pair__lead panel">
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'calc(var(--spacing) * 2)' }}>
-              <span style={monoLabel}>{lead.num}</span>
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'calc(var(--spacing) * 1.5)' }}>
-                <span style={chip}>{lead.type}</span>
-                {lead.status ? <span style={chip}>{lead.status}</span> : null}
+          {[lead, second].map((p, i) => (
+            <m.article
+              key={p.id}
+              variants={revealCard(i)}
+              className={`${i === 0 ? 'home-pair__lead' : 'home-pair__second'} panel`}
+            >
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'calc(var(--spacing) * 1.5)' }}>
+                <span style={chip}>{p.type}</span>
+                {p.status ? <span style={chip}>{p.status}</span> : null}
               </div>
-            </div>
 
-            <h3
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontWeight: 700,
-                fontSize: 'var(--text-lg)',
-                color: 'var(--color-chalk)',
-                lineHeight: 1.3,
-                margin: 'calc(var(--spacing) * 4) 0 calc(var(--spacing) * 2)',
-              }}
-            >
-              {lead.title}
-            </h3>
-            <p
-              style={{
-                fontSize: 'var(--text-sm)',
-                color: 'var(--color-chalk-2)',
-                lineHeight: 1.7,
-                maxWidth: '58ch',
-                margin: 0,
-              }}
-            >
-              {lead.description}
-            </p>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontWeight: 700,
+                  fontSize: 'var(--text-lg)',
+                  color: 'var(--color-chalk)',
+                  lineHeight: 1.3,
+                  margin: 'calc(var(--spacing) * 4) 0 calc(var(--spacing) * 2)',
+                }}
+              >
+                {p.title}
+              </h3>
+              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-chalk-2)', lineHeight: 1.7, margin: 0 }}>
+                {p.description}
+              </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'calc(var(--spacing) * 1.5)', marginTop: 'calc(var(--spacing) * 5)' }}>
-              {lead.tags.map((t) => (
-                <span key={t.label} style={chip}>
-                  {t.label}
-                </span>
-              ))}
-            </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'calc(var(--spacing) * 1.5)', margin: 'calc(var(--spacing) * 5) 0' }}>
+                {p.tags.map((t) => (
+                  <span key={t.label} style={chip}>
+                    {t.label}
+                  </span>
+                ))}
+              </div>
 
-            {renderLinks(lead)}
-          </m.article>
-
-          <m.article variants={revealCard(1)} className="home-pair__second panel">
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'calc(var(--spacing) * 2)' }}>
-              <span style={monoLabel}>{second.num}</span>
-              <span style={chip}>{second.type}</span>
-            </div>
-
-            <h3
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontWeight: 700,
-                fontSize: 'var(--text-lg)',
-                color: 'var(--color-chalk)',
-                lineHeight: 1.3,
-                margin: 'calc(var(--spacing) * 4) 0 calc(var(--spacing) * 2)',
-              }}
-            >
-              {second.title}
-            </h3>
-            <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-chalk-2)', lineHeight: 1.7, margin: 0 }}>
-              {second.description}
-            </p>
-
-            {renderLinks(second)}
-          </m.article>
+              {renderLinks(p)}
+            </m.article>
+          ))}
         </div>
       </div>
     </m.section>

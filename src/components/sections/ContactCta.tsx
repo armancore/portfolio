@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { m } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { HOME_PAGE } from '../../constants';
-import { STAGGER, revealBody, revealHeading, revealRule, staggerContainer, viewport } from '../../lib/motion';
+import { STAGGER, revealBody, revealHeading, staggerContainer, viewport } from '../../lib/motion';
 import { eyebrow, primaryAction } from '../../lib/styles';
 
 const ContactCta = () => (
@@ -54,17 +54,6 @@ const ContactCta = () => (
           {HOME_PAGE.ctaAction} <ArrowRight size={15} />
         </Link>
       </m.div>
-
-      <m.div
-        aria-hidden="true"
-        variants={revealRule}
-        style={{
-          height: '1px',
-          background: 'var(--color-rule)',
-          transformOrigin: 'center',
-          marginTop: 'calc(var(--spacing) * 14)',
-        }}
-      />
     </div>
   </m.section>
 );

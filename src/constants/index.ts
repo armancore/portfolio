@@ -129,7 +129,7 @@ export const HERO_XRAY = {
 
   rows: [
     { id: "name", label: "NAME", value: "Arman Khan", ry: 8 },
-    { id: "edu", label: "EDU", value: "Bachelor of (Hons.) in Information Technology", ry: 24 },
+    { id: "edu", label: "EDU", value: "Bachelor of Information Technology (Hons.)", ry: 24 },
     { id: "focus", label: "FOCUS", value: "the part nobody sees: logins, data, APIs", ry: 40 },
     { id: "tz", label: "TZ", value: "UTC+05:45 — the world's only 45-minute timezone", ry: 57 },
     { id: "status", label: "STATUS", value: "open to internships · replies within 24 hours", ry: 73 },
@@ -156,8 +156,8 @@ export const HOME_PAGE = {
   workHeading: "Things I have built",
   workCta: "All projects",
   ctaEyebrow: "Let's work together",
-  ctaHeading: "Have a project in mind?",
-  ctaBody: "Open to internship and junior developer roles. Let's build something great together.",
+  ctaHeading: "Hiring an intern or junior developer?",
+  ctaBody: "I'm open to internship and junior developer roles. Send a message and I'll reply within a day.",
   ctaAction: "Get in touch",
   viewProjects: "View Projects",
   contactMe: "Contact Me"
@@ -203,7 +203,6 @@ export const CONTACT_FORM_COPY = {
   messagePlaceholder: "Tell me about the opportunity, project, or just say hello",
   submit: "Send message",
   submitting: "Sending...",
-  responseNote: "Typical response time: within 24 hours",
 
   successHeading: "Message sent",
   successBody: "Thanks for reaching out. I'll get back to you within 24 hours.",
