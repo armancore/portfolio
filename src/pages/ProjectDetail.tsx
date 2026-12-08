@@ -5,6 +5,7 @@ import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
 import PageMeta from '../components/seo/PageMeta';
 import NotFound from './NotFound';
 import { PROJECTS, PROJECT_DETAIL } from '../constants';
+import { PROJECT_WRITEUPS } from '../constants/writeups';
 import { STAGGER, revealBody, revealHeading, revealRule, staggerContainer } from '../lib/motion';
 import { chip, eyebrow, monoLabel, secondaryAction } from '../lib/styles';
 
@@ -13,6 +14,8 @@ const ProjectDetail = () => {
   const project = PROJECTS.find((p) => p.slug === slug);
 
   if (!project) return <NotFound />;
+
+  const writeup = PROJECT_WRITEUPS[project.slug ?? ''] ?? [];
 
   const rows: { label: string; value: React.ReactNode }[] = [
     { label: PROJECT_DETAIL.typeLabel, value: project.type },
@@ -164,6 +167,47 @@ const ProjectDetail = () => {
               <span style={{ ...monoLabel, alignSelf: 'center' }}>{PROJECT_DETAIL.privateSource}</span>
             )}
           </m.div>
+
+          {writeup.length > 0 ? (
+            <m.div variants={revealBody} style={{ maxWidth: '68ch', marginTop: 'calc(var(--spacing) * 16)' }}>
+              {writeup.map((section) => (
+                <section
+                  key={section.heading}
+                  style={{
+                    borderTop: '1px solid var(--color-rule)',
+                    paddingTop: 'calc(var(--spacing) * 8)',
+                    marginBottom: 'calc(var(--spacing) * 10)',
+                  }}
+                >
+                  <h2
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontWeight: 700,
+                      fontSize: 'var(--text-lg)',
+                      color: 'var(--color-chalk)',
+                      lineHeight: 1.3,
+                      margin: '0 0 calc(var(--spacing) * 4)',
+                    }}
+                  >
+                    {section.heading}
+                  </h2>
+                  {section.paragraphs.map((text) => (
+                    <p
+                      key={text.slice(0, 40)}
+                      style={{
+                        fontSize: 'var(--text-base)',
+                        color: 'var(--color-chalk-2)',
+                        lineHeight: 1.75,
+                        margin: '0 0 calc(var(--spacing) * 4)',
+                      }}
+                    >
+                      {text}
+                    </p>
+                  ))}
+                </section>
+              ))}
+            </m.div>
+          ) : null}
         </div>
       </m.section>
     </div>

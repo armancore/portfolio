@@ -409,7 +409,7 @@ export const PROJECTS: Project[] = [
     num: "01",
     slug: "trilearn",
     title: "TriLearn",
-    description: "Self-hosted college management system with admin, instructor and student roles: admissions, QR attendance, marks, assignments, real-time notices and a student mobile app.",
+    description: "Self-hosted college management system with role-based access: admissions, QR attendance, marks, assignments, live notices and a student mobile app.",
     longDescription: "TriLearn is a student learning and management platform I am currently building for schools and colleges. It supports three core roles, administrators, instructors, and students, with a modern full-stack architecture using React, Vite, Node.js, Express, PostgreSQL, Prisma, JWT auth, Zod validation, and GitHub Actions for CI.",
     tags: [
       { label: "React" },
@@ -511,11 +511,12 @@ export const PROJECTS: Project[] = [
     slug: "typing-test",
     title: "Typing Test",
     description: "WPM and accuracy tracking tool with configurable test durations from 30 seconds to 5 minutes, performance analytics, and history tracking.",
-    longDescription: "A polished typing speed assessment tool built entirely with React Hooks. Features configurable test durations, real-time WPM calculation, accuracy tracking, and a performance history dashboard. No external dependencies — pure React state management for a snappy, responsive experience.",
+    longDescription: "A typing speed test built with React 19 and Vite. It calculates WPM and accuracy live as you type, offers tests from 30 seconds to 5 minutes in three text styles, grades results from beginner to expert, keeps a history of past tests and can generate a certificate for a result. Sign-in is handled by Clerk.",
     tags: [
       { label: "React" },
       { label: "React Hooks" },
-      { label: "Tailwind CSS" }
+      { label: "Tailwind CSS" },
+      { label: "Clerk" }
     ],
     type: "tooling",
     status: "live",
@@ -547,14 +548,15 @@ export const PROJECTS: Project[] = [
     num: "08",
     slug: "expense-tracker",
     title: "Expense Tracker",
-    description: "Full-stack expense tracking application for recording transactions, organizing spending, and keeping an eye on personal finances.",
-    longDescription: "An expense tracker built with React and Node.js for managing day-to-day finances in one place. It focuses on practical expense logging, category-based organization, and a streamlined dashboard experience that makes it easier to understand spending patterns over time.",
+    description: "Income and expense tracker with monthly and category budgets, filters and a monthly snapshot, showing amounts in Nepali rupees.",
+    longDescription: "An expense tracker built with React 19, Vite and Tailwind CSS for managing day-to-day money in one place. It records income and spending, sets monthly and per-category budgets, and shows a monthly snapshot of what is left. Everything is saved in the browser, so it needs no account or server.",
     tags: [
       { label: "React" },
-      { label: "Node.js" },
       { label: "Vite" },
+      { label: "Tailwind CSS" },
+      { label: "React Router" }
     ],
-    type: "full-stack",
+    type: "tooling",
     status: "live",
     liveUrl: "https://expense-tracker-arman.vercel.app/",
     githubUrl: "https://github.com/armancore/expense-tracker",
@@ -608,7 +610,7 @@ export const PROJECTS: Project[] = [
     description:
       "The site you are reading. Prerendered to static HTML per route, so every page is readable before any JavaScript runs.",
     longDescription:
-      "Built from scratch with React 19, Vite 7 and Tailwind CSS v4. Every route is prerendered to static HTML through a custom SSR pass, so the content is present at first paint rather than after hydration. Dark-only design system driven entirely by design tokens, with a single motion curve across the site.",
+      "Built from scratch with React 19, Vite 7 and Tailwind CSS v4. Every route is prerendered to static HTML through a custom SSR pass, so the content is present at first paint rather than after hydration. Dark and light themes driven entirely by design tokens, with a single motion curve across the site.",
     tags: [
       { label: "React 19" },
       { label: "TypeScript" },
