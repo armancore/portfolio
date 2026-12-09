@@ -78,6 +78,8 @@ const webPage = (type: string, path: string, name: string, description: string) 
   description,
   isPartOf: { '@id': WEBSITE_ID },
   about: { '@id': PERSON_ID },
+  // Google requires ProfilePage to name the person it is about.
+  ...(type === 'ProfilePage' || type === 'AboutPage' ? { mainEntity: { '@id': PERSON_ID } } : {}),
   inLanguage: 'en',
 });
 
