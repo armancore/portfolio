@@ -140,10 +140,14 @@ body {
   font-weight: 400;
   background-color: var(--color-void);
   color: var(--color-chalk-2);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   letter-spacing: -0.01em;
   min-height: 100svh;
+}
+
+/* Grayscale smoothing suits light text on black; the light theme keeps the platform default. */
+:root:not([data-theme='light']) body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #root { min-height: 100svh; }
@@ -156,6 +160,8 @@ h1, h2, h3, h4 {
 a { color: inherit; }
 
 a:not([class]) { color: var(--color-signal); }
+
+p, li, dd { text-wrap: pretty; }
 
 :focus-visible {
   outline: 2px solid var(--color-signal);
@@ -204,24 +210,6 @@ a:not([class]) { color: var(--color-signal); }
   border-top: 1px solid var(--color-rule);
 }
 
-.btn-quiet {
-  transition:
-    color var(--duration-tap) var(--ease-signal),
-    border-color var(--duration-tap) var(--ease-signal);
-}
-
-@media (hover: hover) {
-  .btn-quiet:hover {
-    color: var(--color-signal);
-    border-color: var(--color-signal);
-  }
-}
-
-.btn-quiet:focus-visible {
-  color: var(--color-signal);
-  border-color: var(--color-signal);
-}
-
 .link-quiet {
   color: var(--color-chalk-2);
   transition: color var(--duration-tap) var(--ease-signal);
@@ -235,6 +223,60 @@ a:not([class]) { color: var(--color-signal); }
 
 .link-quiet:focus-visible {
   color: var(--color-signal);
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  min-height: 44px;
+  padding: 13px 24px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--duration-tap) var(--ease-signal),
+    border-color var(--duration-tap) var(--ease-signal),
+    background-color var(--duration-tap) var(--ease-signal),
+    transform var(--duration-tap) var(--ease-signal);
+}
+
+.btn-primary {
+  border: 0;
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-weight: 600;
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-rule);
+  background: transparent;
+  color: var(--color-chalk);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover { background: color-mix(in oklab, var(--color-action) 90%, transparent); }
+  .btn-secondary:hover { color: var(--color-signal); border-color: var(--color-signal); }
+}
+
+.btn-secondary:focus-visible { color: var(--color-signal); border-color: var(--color-signal); }
+
+/* Pressed controls give way slightly. */
+.btn-primary:active:not(:disabled),
+.btn-secondary:active:not(:disabled),
+.hero-action:active,
+.nav-cta:active,
+.pj-toggle:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary, .btn-secondary { transition-property: color, border-color, background-color; }
 }
 
 .home-band {
@@ -507,7 +549,8 @@ a:not([class]) { color: var(--color-signal); }
   transition:
     color var(--duration-tap) var(--ease-signal),
     border-color var(--duration-tap) var(--ease-signal),
-    background-color var(--duration-tap) var(--ease-signal);
+    background-color var(--duration-tap) var(--ease-signal),
+    transform var(--duration-tap) var(--ease-signal);
 }
 
 .pj-toggle[aria-pressed='true'] {
@@ -1057,7 +1100,8 @@ a:not([class]) { color: var(--color-signal); }
   border-radius: var(--radius-sm);
   transition:
     color var(--duration-tap) var(--ease-signal),
-    border-color var(--duration-tap) var(--ease-signal);
+    border-color var(--duration-tap) var(--ease-signal),
+    transform var(--duration-tap) var(--ease-signal);
 }
 
 @media (hover: hover) {
@@ -1385,7 +1429,9 @@ a:not([class]) { color: var(--color-signal); }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: color var(--duration-move) var(--ease-signal);
+  transition:
+    color var(--duration-move) var(--ease-signal),
+    transform var(--duration-tap) var(--ease-signal);
 }
 
 .hero-action::before {

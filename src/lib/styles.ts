@@ -42,35 +42,6 @@ export const monoLabel: React.CSSProperties = {
   color: 'var(--color-chalk-3)',
 };
 
-export const primaryAction: React.CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: '8px',
-  borderRadius: 'var(--radius-sm)',
-  background: 'var(--color-action)',
-  padding: '13px 24px',
-  minHeight: '44px',
-  fontSize: 'var(--text-sm)',
-  fontWeight: 600,
-  color: 'var(--color-on-action)',
-  textDecoration: 'none',
-};
-
-export const secondaryAction: React.CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: '8px',
-  borderRadius: 'var(--radius-sm)',
-  border: '1px solid var(--color-rule)',
-  padding: '13px 24px',
-  minHeight: '44px',
-  fontSize: 'var(--text-sm)',
-  color: 'var(--color-chalk)',
-  textDecoration: 'none',
-};
-
 export const namePlate: React.CSSProperties = {
   fontFamily: 'var(--font-display)',
   fontWeight: 700,

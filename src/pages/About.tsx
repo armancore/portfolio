@@ -13,7 +13,7 @@ import {
   staggerContainer,
   viewport,
 } from '../lib/motion';
-import { eyebrow, primaryAction, sectionHeading } from '../lib/styles';
+import { eyebrow, sectionHeading } from '../lib/styles';
 
 const PROSE = '62ch';
 
@@ -232,7 +232,7 @@ const About = () => (
           {ABOUT_PAGE.ahead}
         </m.p>
         <m.div variants={revealBody} style={{ marginTop: 'calc(var(--spacing) * 10)' }}>
-          <Link to="/contact" style={primaryAction}>
+          <Link to="/contact" className="btn-primary">
             {ABOUT_PAGE.aheadAction} <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </m.div>

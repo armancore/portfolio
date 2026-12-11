@@ -4,7 +4,7 @@ import { m } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { HOME_PAGE } from '../../constants';
 import { STAGGER, revealBody, revealHeading, staggerContainer, viewport } from '../../lib/motion';
-import { eyebrow, primaryAction } from '../../lib/styles';
+import { eyebrow } from '../../lib/styles';
 
 const ContactCta = () => (
   <m.section
@@ -50,7 +50,7 @@ const ContactCta = () => (
       </m.p>
 
       <m.div variants={revealBody}>
-        <Link to="/contact" style={{ ...primaryAction, padding: 'calc(var(--spacing) * 3.5) calc(var(--spacing) * 7)' }}>
+        <Link to="/contact" className="btn-primary" style={{ padding: 'calc(var(--spacing) * 3.5) calc(var(--spacing) * 7)' }}>
           {HOME_PAGE.ctaAction} <ArrowRight size={15} />
         </Link>
       </m.div>

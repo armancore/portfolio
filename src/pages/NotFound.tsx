@@ -5,7 +5,7 @@ import { m } from 'motion/react';
 import PageMeta from '../components/seo/PageMeta';
 import { NOT_FOUND_COPY } from '../constants';
 import { STAGGER, revealBody, revealHeading, revealRule, staggerContainer } from '../lib/motion';
-import { eyebrow, primaryAction } from '../lib/styles';
+import { eyebrow } from '../lib/styles';
 
 const NotFound = () => (
   <div style={{ minHeight: '100svh' }}>
@@ -67,7 +67,7 @@ const NotFound = () => (
         />
 
         <m.div variants={revealBody}>
-          <Link to="/" style={primaryAction}>
+          <Link to="/" className="btn-primary">
             <ArrowLeft size={15} aria-hidden="true" />
             {NOT_FOUND_COPY.cta}
           </Link>

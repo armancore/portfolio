@@ -6,7 +6,7 @@ import NotFound from './NotFound';
 import { PROJECTS, PROJECT_DETAIL } from '../constants';
 import { PROJECT_WRITEUPS } from '../constants/writeups';
 import { STAGGER, revealBody, revealHeading, staggerContainer } from '../lib/motion';
-import { chip, eyebrow, monoLabel, primaryAction, secondaryAction } from '../lib/styles';
+import { chip, eyebrow, monoLabel } from '../lib/styles';
 
 const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -86,7 +86,7 @@ const ProjectDetail = () => {
               <div className="panel project-facts">
                 <div style={{ display: 'grid', gap: 'calc(var(--spacing) * 3)', marginBottom: 'calc(var(--spacing) * 6)' }}>
                   {project.liveUrl ? (
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" style={primaryAction}>
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
                       {PROJECT_DETAIL.viewLive} <ExternalLink size={14} aria-hidden="true" />
                     </a>
                   ) : (
@@ -97,8 +97,7 @@ const ProjectDetail = () => {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-quiet"
-                      style={secondaryAction}
+                      className="btn-secondary"
                     >
                       <Github size={14} aria-hidden="true" /> {PROJECT_DETAIL.viewSource}
                     </a>

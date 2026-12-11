@@ -6,7 +6,7 @@ Hi, I'm Arman. I build full-stack web applications: the interface people use and
 
 I'm from Damak, Jhapa, and I moved to Kathmandu in 2024 to study for a Bachelor of (Hons.) in Information Technology at Texas College of Management and IT. Before that I did +2 Science at Damak Multiple Campus.
 
-I started on the frontend with React, Vite and Tailwind and shipped my first project in 2025. That December I went full-stack with Node, Express, Prisma and PostgreSQL, and I learned it by building real projects instead of following tutorials. The biggest one is [TriLearn](https://github.com/armancore/TriLearn), a learning platform with separate admin, instructor and student roles. It sounded simple until I had to decide what each of those roles was allowed to do.
+I started on the frontend with React, Vite and Tailwind and shipped my first project in 2025. That December I went full-stack with Node, Express, Prisma and PostgreSQL, and I learned it by building real projects instead of following tutorials. The biggest one is [TriLearn](https://github.com/armancore/TriLearn), a college management system with five roles: admin, coordinator, instructor, gatekeeper and student. It sounded simple until I had to decide what each of those roles was allowed to see.
 
 The bug that taught me the most took a week to find. My password reset let anyone reset anyone's password, because the reset token wasn't tied to the account that asked for it. Nothing crashed and no test failed. The code did exactly what I wrote, and what I wrote was wrong. Since then, the part I care about most is the part nobody sees: logins, data, and APIs that still hold up when the input is wrong.
 
@@ -22,7 +22,7 @@ I'm looking for an internship or junior role where someone more experienced revi
 
 ## About this site
 
-It's built with React 19, Vite 7, Tailwind CSS v4, React Router v7 and Motion. Every route gets prerendered to static HTML through a custom SSR pass, so you can read each page before any JavaScript loads. The design is dark-only and runs on design tokens, and the whole site uses one motion curve. It's hosted on Vercel.
+It's built with React 19, Vite 7, Tailwind CSS v4, React Router v7 and Motion. Every route gets prerendered to static HTML through a custom SSR pass, so you can read each page before any JavaScript loads. The design runs on design tokens, with dark and light themes, and the whole site uses one motion curve. It's hosted on Vercel.
 
 ## Get in touch
 

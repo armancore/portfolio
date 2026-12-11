@@ -175,7 +175,7 @@ const ContactFormFields = ({ formId }: { formId: string }) => {
           <button
             type="submit"
             disabled={state.submitting}
-            className="w-full flex items-center justify-center gap-2 py-3.5 bg-action text-on-action rounded-md font-semibold text-sm transition-colors duration-tap ease-signal hover:bg-action/90 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="btn-primary w-full"
           >
             {state.submitting ? (
               <>

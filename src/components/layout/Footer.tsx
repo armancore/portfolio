@@ -14,7 +14,12 @@ const iconMap = {
 
 const scrollToTop = () => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = window.scrollY;
   window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  // Some embedded viewers ignore smooth scrollTo; jump if nothing moved.
+  window.setTimeout(() => {
+    if (window.scrollY === start && start !== 0) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, 400);
 };
 
 const Footer = () => {
