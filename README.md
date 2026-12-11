@@ -22,7 +22,7 @@ I'm looking for an internship or junior role where someone more experienced revi
 
 ## About this site
 
-It's built with React 19, Vite 7, Tailwind CSS v4, React Router v7 and Motion. Every route gets prerendered to static HTML through a custom SSR pass, so you can read each page before any JavaScript loads. The design runs on design tokens, with dark and light themes, and the whole site uses one motion curve. It's hosted on Vercel.
+It's built with React 19, Vite 7, Tailwind CSS v4, React Router v7 and Motion. Every route gets prerendered to static HTML through a custom SSR pass, so you can read each page before any JavaScript loads. The design runs on design tokens, with dark and light themes, and the whole site uses one motion curve. Labels, navigation and buttons are set in IBM Plex Mono capitals on purpose: it's the site's voice, next to Archivo for headings and text. It's hosted on Vercel.
 
 ## Get in touch
 

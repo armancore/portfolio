@@ -68,9 +68,6 @@ const About = () => (
     <PageMeta path="/about" />
 
     <Section first pad={18}>
-      <m.p variants={revealBody} style={{ ...eyebrow, marginBottom: 'calc(var(--spacing) * 6)' }}>
-        {ABOUT_PAGE.eyebrow}
-      </m.p>
       <div className="about-split">
         <h1
           className="about-split__heading"
@@ -153,9 +150,6 @@ const About = () => (
     </Section>
 
     <Section pad={18}>
-      <m.p variants={revealBody} style={eyebrow}>
-        {ABOUT_PAGE.skillsEyebrow}
-      </m.p>
       <Heading>{ABOUT_PAGE.skillsHeading}</Heading>
 
       <dl className="about-stack">
@@ -177,17 +171,11 @@ const About = () => (
     </Section>
 
     <Section pad={18}>
-      <m.p variants={revealBody} style={eyebrow}>
-        {ABOUT_PAGE.workEyebrow}
-      </m.p>
       <Heading>{ABOUT_PAGE.workHeading}</Heading>
 
       <div style={{ marginTop: 'calc(var(--spacing) * 10)' }}>
         {ABOUT_PAGE.values.map((v, i) => (
-          <m.div key={v.title} variants={revealCard(i)} className="about-numbered-row">
-            <span className="about-numbered-row__index" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
+          <m.div key={v.title} variants={revealCard(i)} className="about-value-row">
             <div>
               <p
                 style={{

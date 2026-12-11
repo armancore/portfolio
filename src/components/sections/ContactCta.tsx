@@ -4,7 +4,6 @@ import { m } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { HOME_PAGE } from '../../constants';
 import { STAGGER, revealBody, revealHeading, staggerContainer, viewport } from '../../lib/motion';
-import { eyebrow } from '../../lib/styles';
 
 const ContactCta = () => (
   <m.section
@@ -15,9 +14,6 @@ const ContactCta = () => (
     style={{ padding: 'calc(var(--spacing) * 22) 0', borderTop: '1px solid var(--color-rule)' }}
   >
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" style={{ textAlign: 'center' }}>
-      <m.p variants={revealBody} style={{ ...eyebrow, marginBottom: 'calc(var(--spacing) * 4)' }}>
-        {HOME_PAGE.ctaEyebrow}
-      </m.p>
 
       <h2
         style={{

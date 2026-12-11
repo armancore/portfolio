@@ -29,9 +29,6 @@ const Contact = () => (
       }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <m.p variants={revealBody} style={{ ...eyebrow, marginBottom: 'calc(var(--spacing) * 3)' }}>
-          {CONTACT_PAGE.eyebrow}
-        </m.p>
         <h1
           style={{
             fontFamily: 'var(--font-display)',

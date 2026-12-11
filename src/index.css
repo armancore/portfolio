@@ -724,24 +724,13 @@ p, li, dd { text-wrap: pretty; }
   }
 }
 
-.about-numbered-row {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: calc(var(--spacing) * 6);
-  align-items: baseline;
+.about-value-row {
   padding: calc(var(--spacing) * 6) 0;
   border-top: 1px solid var(--color-rule);
 }
 
-.about-numbered-row:last-child {
+.about-value-row:last-child {
   border-bottom: 1px solid var(--color-rule);
-}
-
-.about-numbered-row__index {
-  font-family: var(--font-mono);
-  font-size: var(--text-3xl);
-  line-height: 1;
-  color: var(--color-chalk-3);
 }
 
 .about-tape {
@@ -1199,14 +1188,6 @@ p, li, dd { text-wrap: pretty; }
 .nav-sheet__link[data-active] {
   color: var(--color-chalk);
   border-bottom-color: var(--color-signal);
-}
-
-.nav-sheet__index {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  color: var(--color-chalk-3);
 }
 
 /* Phones switch theme from the sheet; the navbar keeps only the menu button. */

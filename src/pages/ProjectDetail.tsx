@@ -6,7 +6,7 @@ import NotFound from './NotFound';
 import { PROJECTS, PROJECT_DETAIL } from '../constants';
 import { PROJECT_WRITEUPS } from '../constants/writeups';
 import { STAGGER, revealBody, revealHeading, staggerContainer } from '../lib/motion';
-import { chip, eyebrow, monoLabel } from '../lib/styles';
+import { chip, monoLabel } from '../lib/styles';
 
 const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -47,9 +47,6 @@ const ProjectDetail = () => {
             </Link>
           </m.div>
 
-          <m.p variants={revealBody} style={{ ...eyebrow, marginBottom: 'calc(var(--spacing) * 3)' }}>
-            {project.num}
-          </m.p>
 
           <h1
             style={{

@@ -15,7 +15,7 @@ import {
   staggerContainer,
   viewport,
 } from '../lib/motion';
-import { chip, eyebrow, monoLabel } from '../lib/styles';
+import { chip, monoLabel } from '../lib/styles';
 
 const MotionLink = m.create(Link);
 
@@ -237,9 +237,6 @@ const Projects = () => {
         style={{ paddingTop: 'calc(var(--spacing) * 16)', paddingBottom: 'calc(var(--spacing) * 10)' }}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <m.p variants={revealBody} style={{ ...eyebrow, marginBottom: 'calc(var(--spacing) * 3)' }}>
-            {PROJECTS_PAGE.eyebrow}
-          </m.p>
           <h1
             style={{
               fontFamily: 'var(--font-display)',

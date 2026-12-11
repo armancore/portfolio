@@ -147,7 +147,7 @@ const Navbar = () => {
             transition={{ duration: DURATION.move, ease: EASE }}
           >
             <nav aria-label={NAV_COPY.mobileLabel}>
-              {NAV_LINKS.map((link, index) => (
+              {NAV_LINKS.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
@@ -157,9 +157,6 @@ const Navbar = () => {
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <span>{link.label}</span>
-                  <span className="nav-sheet__index" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
                 </Link>
               ))}
             </nav>

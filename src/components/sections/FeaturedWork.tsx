@@ -11,7 +11,7 @@ import {
   staggerContainer,
   viewport,
 } from "../../lib/motion";
-import { chip, eyebrow, monoLabel, sectionHeading } from "../../lib/styles";
+import { chip, monoLabel, sectionHeading } from "../../lib/styles";
 
 const FeaturedWork = () => {
   const [lead, second] = [...PROJECTS]
@@ -118,9 +118,6 @@ const FeaturedWork = () => {
           }}
         >
           <div>
-            <m.p variants={revealBody} style={eyebrow}>
-              {HOME_PAGE.workEyebrow}
-            </m.p>
             <h2 style={{ ...sectionHeading, overflow: "hidden", margin: 0 }}>
               <m.span variants={revealHeading} style={{ display: "block" }}>
                 {HOME_PAGE.workHeading}

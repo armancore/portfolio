@@ -20,7 +20,6 @@ export interface Skill {
 
 export interface Project {
   id: number;
-  num: string;
   slug?: string;
   title: string;
   description: string;
@@ -96,7 +95,7 @@ export const FOOTER_COPY = {
 
 export const NAV_COPY = {
   wordmark: "Arman",
-  cta: "Hire Me",
+  cta: "Hire me",
   primaryLabel: "Primary",
   mobileLabel: "Site",
   openMenu: "Open menu",
@@ -147,21 +146,18 @@ export const HERO_XRAY = {
 };
 
 export const HOME_PAGE = {
-  heroEyebrow: "Full-Stack Web Developer",
+  heroEyebrow: "Full-stack web developer",
   heroGreeting: "Hi, I'm",
-  skillsEyebrow: "What I do",
   skillsHeading: "Skills and expertise",
   skillsCta: "Full skills breakdown",
-  workEyebrow: "Featured work",
   workHeading: "Things I have built",
   workDetails: "Details",
   workCta: "All projects",
-  ctaEyebrow: "Let's work together",
   ctaHeading: "Hiring an intern or junior developer?",
   ctaBody: "I'm open to internship and junior developer roles. Send a message and I'll reply within a day.",
   ctaAction: "Get in touch",
-  viewProjects: "View Projects",
-  contactMe: "Contact Me"
+  viewProjects: "View projects",
+  contactMe: "Contact me"
 };
 
 export const TECH_STACK: { icon: string; label: string }[] = [
@@ -183,7 +179,6 @@ export const BENTO_SKILLS: { icon: string; title: string; desc: string }[] = [
 ];
 
 export const CONTACT_PAGE = {
-  eyebrow: "Contact",
   heading: "Get in touch",
   intro:
     "The form goes straight to my inbox and I reply within a day.",
@@ -219,7 +214,6 @@ export const CONTACT_FORM_COPY = {
 };
 
 export const ABOUT_PAGE = {
-  eyebrow: "Who I am",
   heading: "About Arman Khan",
   intro:
     "I'm Arman Khan, from Damak and now building software in Kathmandu. Full-stack web applications — React, Next.js, Node.js, PostgreSQL. The interface people use, and the systems behind it.",
@@ -235,11 +229,9 @@ export const ABOUT_PAGE = {
     "That's why I care about the invisible half — authentication, data modelling, APIs that hold up when the input is wrong. The interface is what people see; the reasons it doesn't break are what interest me."
   ],
 
-  skillsEyebrow: "What I work with",
   skillsHeading: "The stack, in full",
   skillsAside: "The fuller breakdown behind the four areas on the home page.",
 
-  workEyebrow: "How I work",
   workHeading: "Three things I hold to",
   values: [
     { title: "Learn by building", desc: "I pick up new tools by making something real with them, not by watching tutorials." },
@@ -265,7 +257,6 @@ export const ABOUT_PAGE = {
 };
 
 export const PROJECTS_PAGE = {
-  eyebrow: "My work",
   heading: "Projects",
   intro:
     "Real applications I've designed, built, and deployed. Every project represents a problem I found interesting and a skill I wanted to sharpen.",
@@ -419,7 +410,6 @@ export const SKILLS: Skill[] = [
 export const PROJECTS: Project[] = [
   {
     id: 1,
-    num: "01",
     slug: "trilearn",
     title: "TriLearn",
     description: "Self-hosted college management system with role-based access: admissions, QR attendance, marks, assignments, live notices and a student mobile app.",
@@ -444,7 +434,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 2,
-    num: "02",
     slug: "sajilo-bus-ticketing",
     title: "Sajilo Bus Ticketing System",
     description:
@@ -460,7 +449,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 3,
-    num: "03",
     slug: "kiteen",
     title: "Kiteen Nepal",
     description:
@@ -483,7 +471,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 4,
-    num: "04",
     slug: "weather-intelligence-platform",
     title: "Weather Intelligence Platform",
     description: "Real-time weather with temperature, humidity, UV index and air quality, plus search history and forecasts across multiple saved locations.",
@@ -502,7 +489,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 5,
-    num: "05",
     slug: "movie-rating-discovery-app",
     title: "Movie Rating & Discovery App",
     description: "TMDB-powered movie discovery with a personal 5-star rating system, watchlist management, favorites collection, and advanced search filtering.",
@@ -520,7 +506,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 6,
-    num: "06",
     slug: "typing-test",
     title: "Typing Test",
     description: "WPM and accuracy tracking tool with configurable test durations from 30 seconds to 5 minutes, performance analytics, and history tracking.",
@@ -539,7 +524,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 7,
-    num: "07",
     slug: "nepal-patra",
     title: "Nepal Patra",
     description: "A Nepal-first news reader, built because general aggregators surface almost nothing from Nepal unless you go looking for it by name.",
@@ -558,7 +542,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 8,
-    num: "08",
     slug: "expense-tracker",
     title: "Expense Tracker",
     description: "Income and expense tracker with monthly and category budgets, filters and a monthly snapshot, showing amounts in Nepali rupees.",
@@ -577,7 +560,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 9,
-    num: "09",
     slug: "articlehub",
     title: "ArticleHub",
     description: "A blog and article platform built with Flask and Jinja, for publishing, editing and browsing written content through a clean web interface.",
@@ -597,7 +579,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 10,
-    num: "10",
     slug: "taskflow-kanban-manager",
     title: "TaskFlow Kanban Manager",
     description: "A simple Kanban-style task management app with drag-and-drop task movement across columns and priority-based organization for a smooth planning workflow.",
@@ -617,7 +598,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 11,
-    num: "11",
     slug: "portfolio",
     title: "This Portfolio Website",
     description:

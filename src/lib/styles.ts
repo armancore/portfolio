@@ -13,6 +13,7 @@ export const chip: React.CSSProperties = {
   color: 'var(--color-chalk-2)',
 };
 
+// Deliberate brand voice: labels, nav and actions are set in IBM Plex Mono, tracked uppercase. Keep copy in sentence case; CSS does the capitals.
 export const eyebrow: React.CSSProperties = {
   fontFamily: 'var(--font-mono)',
   fontSize: 'var(--text-xs)',

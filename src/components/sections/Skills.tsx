@@ -4,7 +4,7 @@ import { m } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { BENTO_SKILLS, HOME_PAGE } from '../../constants';
 import { STAGGER, revealBody, revealCard, revealHeading, revealRule, staggerContainer, viewport } from '../../lib/motion';
-import { eyebrow, sectionHeading } from '../../lib/styles';
+import { sectionHeading } from '../../lib/styles';
 
 const Skills = () => (
   <m.section
@@ -15,9 +15,6 @@ const Skills = () => (
     style={{ padding: 'calc(var(--spacing) * 22) 0', borderTop: '1px solid var(--color-rule)' }}
   >
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <m.p variants={revealBody} style={eyebrow}>
-        {HOME_PAGE.skillsEyebrow}
-      </m.p>
       <h2 style={{ ...sectionHeading, overflow: 'hidden', margin: 0 }}>
         <m.span variants={revealHeading} style={{ display: 'block' }}>
           {HOME_PAGE.skillsHeading}
