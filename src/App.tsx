@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, LazyMotion, domAnimation, m } from 'motion/react';
 import Navbar from './components/layout/Navbar';
@@ -48,12 +48,52 @@ class ErrorBoundary extends React.Component<
     return this.props.children;
   }
 }
-const Home = lazy(() => import('./pages/Home'));
-const About = lazy(() => import('./pages/About'));
-const Projects = lazy(() => import('./pages/Projects'));
-const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
-const Contact = lazy(() => import('./pages/Contact'));
-const NotFound = lazy(() => import('./pages/NotFound'));
+// The page transition mounts the next page outside the router's transition, so a page that suspends
+// shows the blank fallback and the footer jumps. React.lazy suspends on first render even when its
+// code is already downloaded, so once a page is preloaded it renders directly instead.
+const lazyPage = (load: () => Promise<{ default: React.ComponentType }>) => {
+  let loaded: React.ComponentType | null = null;
+  const preload = () =>
+    load().then((module) => {
+      loaded = module.default;
+      return module;
+    });
+  const Lazy = lazy(preload);
+  // Picked once per mount, so a page hydrated through Lazy never swaps type and remounts.
+  const Page = () => {
+    const [Impl] = useState<React.ComponentType>(() => loaded ?? Lazy);
+    return <Impl />;
+  };
+  return { Page, preload };
+};
+
+const home = lazyPage(() => import('./pages/Home'));
+const about = lazyPage(() => import('./pages/About'));
+const projects = lazyPage(() => import('./pages/Projects'));
+const projectDetail = lazyPage(() => import('./pages/ProjectDetail'));
+const contact = lazyPage(() => import('./pages/Contact'));
+const notFound = lazyPage(() => import('./pages/NotFound'));
+const allPages = [home, about, projects, projectDetail, contact, notFound];
+
+const usePreloadPages = () => {
+  useEffect(() => {
+    const preloadAll = () => {
+      for (const page of allPages) {
+        page.preload().catch(() => {
+          // Offline or a failed chunk: the page still loads on demand when visited.
+        });
+      }
+    };
+    const hasIdleCallback = typeof window.requestIdleCallback === 'function';
+    const id = hasIdleCallback
+      ? window.requestIdleCallback(preloadAll, { timeout: 3000 })
+      : window.setTimeout(preloadAll, 1500);
+    return () => {
+      if (hasIdleCallback) window.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+  }, []);
+};
 
 export type PageComponents = {
   Home: React.ComponentType;
@@ -68,7 +108,14 @@ export type AppProps = {
   pages: PageComponents;
 };
 
-const lazyPages: PageComponents = { Home, About, Projects, ProjectDetail, Contact, NotFound };
+const lazyPages: PageComponents = {
+  Home: home.Page,
+  About: about.Page,
+  Projects: projects.Page,
+  ProjectDetail: projectDetail.Page,
+  Contact: contact.Page,
+  NotFound: notFound.Page,
+};
 
 const RouteFallback = () => (
   <div
@@ -89,6 +136,7 @@ const ScrollToTop = () => {
 
 const AppContent = ({ pages }: AppProps) => {
   const location = useLocation();
+  usePreloadPages();
   const routes = (
     <Routes location={location}>
       <Route path="/" element={<pages.Home />} />
