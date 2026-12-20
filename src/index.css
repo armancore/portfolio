@@ -1624,10 +1624,6 @@ p, li, dd { text-wrap: pretty; }
   align-items: baseline;
 }
 
-.xray-card[data-animating='true'] .xray-row {
-  opacity: clamp(0, calc((var(--p) - var(--ry)) / 10), 1);
-}
-
 .xray-row__label {
   font-family: var(--font-mono);
   font-size: var(--text-sm);

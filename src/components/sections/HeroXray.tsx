@@ -163,7 +163,6 @@ const HeroXray = () => {
     <div
         ref={cardRef}
         className="xray-card"
-        data-animating={ready ? 'true' : undefined}
         style={{ '--p': 0 } as React.CSSProperties}
       >
         <div className="xray-layer xray-layer--surface">
@@ -187,11 +186,7 @@ const HeroXray = () => {
 
         <dl className="xray-layer xray-layer--structure">
           {HERO_XRAY.rows.map((row) => (
-            <div
-              key={row.id}
-              className="xray-row"
-              style={{ '--ry': row.ry } as React.CSSProperties}
-            >
+            <div key={row.id} className="xray-row">
               <dt className="xray-row__label">{row.label}</dt>
               <dd className="xray-row__value">
                 {row.href ? (

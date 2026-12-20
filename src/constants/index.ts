@@ -119,7 +119,6 @@ export interface HeroRow {
   id: string;
   label: string;
   value: string;
-  ry: number;
   href?: string;
 }
 
@@ -127,17 +126,16 @@ export const HERO_XRAY = {
   photoAlt: "Arman Khan",
 
   rows: [
-    { id: "name", label: "NAME", value: "Arman Khan", ry: 8 },
-    { id: "edu", label: "EDU", value: "Bachelor of Information Technology (Hons.)", ry: 24 },
-    { id: "focus", label: "FOCUS", value: "the part nobody sees: logins, data, APIs", ry: 40 },
-    { id: "tz", label: "TZ", value: "UTC+05:45 — the world's only 45-minute timezone", ry: 57 },
-    { id: "status", label: "STATUS", value: "open to internships · replies within 24 hours", ry: 73 },
+    { id: "name", label: "NAME", value: "Arman Khan" },
+    { id: "edu", label: "EDU", value: "Bachelor of Information Technology (Hons.)" },
+    { id: "focus", label: "FOCUS", value: "the part nobody sees: logins, data, APIs" },
+    { id: "tz", label: "TZ", value: "UTC+05:45 — the world's only 45-minute timezone" },
+    { id: "status", label: "STATUS", value: "open to internships · replies within 24 hours" },
     {
       id: "contact",
       label: "CONTACT",
       value: PERSONAL_INFO.email,
-      href: `mailto:${PERSONAL_INFO.email}`,
-      ry: 89
+      href: `mailto:${PERSONAL_INFO.email}`
     }
   ] satisfies HeroRow[],
 
