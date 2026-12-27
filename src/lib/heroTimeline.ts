@@ -1,11 +1,11 @@
 export const BEAT = {
-  headAppear: 1.1,
-  headVisible: 1.5,
-  crossStart: 1.5,
-  crossEnd: 3.9,
-  holdEnd: 5.3,
-  returnEnd: 7.3,
-  loopEnd: 9.2,
+  headAppear: 2.6,
+  headVisible: 3,
+  crossStart: 3,
+  crossEnd: 5.4,
+  holdEnd: 6.8,
+  returnEnd: 8.8,
+  loopEnd: 10.7,
 } as const;
 
 const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n);
