@@ -74,12 +74,7 @@ export const PERSONAL_INFO = {
   status: "Open to Opportunities",
   responseTime: "Within 24 hours",
   intro:
-    "I build full-stack web applications — the interface people use and the systems behind it. The interesting part is making both hold up when someone uses them in a way you didn't plan for.",
-  bio: [
-    "I'm a Bachelor of Information Technology student at Texas College of Management and IT in Kathmandu, originally from Damak, Jhapa — a move that traded a small-town pace for a city with a lot more going on.",
-    "I currently focus on frontend web development with React, Next.js, TypeScript, Vite, and Tailwind CSS while actively learning backend development with Node.js, Express, Prisma, and PostgreSQL by building real projects from scratch. My technical foundation also includes Python and a strong curiosity for how systems work under the hood.",
-    "Beyond code, I study networking, cybersecurity fundamentals, and IT infrastructure as part of my degree. I am actively looking for internship and junior developer opportunities where I can contribute real value from day one and keep growing through real-world collaboration."
-  ]
+    "I build full-stack web applications — the interface people use and the systems behind it. The interesting part is making both hold up when someone uses them in a way you didn't plan for."
 };
 
 export const FOOTER_COPY = {
@@ -129,7 +124,7 @@ export const HERO_XRAY = {
     { id: "name", label: "NAME", value: "Arman Khan" },
     { id: "edu", label: "EDU", value: "Bachelor of Information Technology (Hons.)" },
     { id: "focus", label: "FOCUS", value: "the part nobody sees: logins, data, APIs" },
-    { id: "tz", label: "TZ", value: "UTC+05:45 — the world's only 45-minute timezone" },
+    { id: "base", label: "BASE", value: "Kathmandu, Nepal · originally from Damak" },
     { id: "status", label: "STATUS", value: "open to internships · replies within 24 hours" },
     {
       id: "contact",
@@ -157,17 +152,6 @@ export const HOME_PAGE = {
   viewProjects: "View projects",
   contactMe: "Contact me"
 };
-
-export const TECH_STACK: { icon: string; label: string }[] = [
-  { icon: "Atom", label: "React" },
-  { icon: "Layers", label: "Next.js" },
-  { icon: "FileCode", label: "TypeScript" },
-  { icon: "Hexagon", label: "Node.js" },
-  { icon: "Database", label: "PostgreSQL" },
-  { icon: "Triangle", label: "Prisma" },
-  { icon: "Server", label: "Express" },
-  { icon: "GitBranch", label: "Git" }
-];
 
 export const BENTO_SKILLS: { icon: string; title: string; desc: string }[] = [
   { icon: "Layers", title: "Frontend", desc: "React, Next.js and Tailwind CSS for the web, and Expo for mobile apps." },
