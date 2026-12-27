@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { m } from 'motion/react';
 import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
 import PageMeta from '../components/seo/PageMeta';
@@ -10,6 +10,7 @@ import { chip, monoLabel } from '../lib/styles';
 
 const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { state } = useLocation();
   const project = PROJECTS.find((p) => p.slug === slug);
 
   if (!project) return <NotFound />;
@@ -32,7 +33,7 @@ const ProjectDetail = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <m.div variants={revealBody} style={{ marginBottom: 'calc(var(--spacing) * 8)' }}>
             <Link
-              to="/projects"
+              to={{ pathname: '/projects', search: state?.filters }}
               className="link-quiet"
               style={{
                 ...monoLabel,

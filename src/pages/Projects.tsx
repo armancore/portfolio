@@ -1,5 +1,5 @@
 import React, { useMemo, useSyncExternalStore } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { m } from 'motion/react';
 import { ArrowRight, Check, ExternalLink, Github } from 'lucide-react';
 import PageMeta from '../components/seo/PageMeta';
@@ -46,6 +46,7 @@ const toggle = <T,>(set: Set<T>, value: T) => {
 };
 
 const ProjectCard = ({ project, index, wide }: { project: Project; index: number; wide: boolean }) => {
+  const { search } = useLocation();
   const extra = project.tags.length - VISIBLE_TAGS;
 
   const body = (
@@ -154,7 +155,7 @@ const ProjectCard = ({ project, index, wide }: { project: Project; index: number
   };
 
   return (
-    <MotionLink {...motionProps} to={`/projects/${project.slug}`}>
+    <MotionLink {...motionProps} to={`/projects/${project.slug}`} state={{ filters: search }}>
       {body}
     </MotionLink>
   );
@@ -176,10 +177,13 @@ const Projects = () => {
     [hydrated, params]
   );
 
-  const setFilter = (key: 'type' | 'stack', values: Set<string>) => {
-    const next = new URLSearchParams(params);
+  // Without a value, clears that row of filters.
+  const setFilter = (key: 'type' | 'stack', value?: string) => {
+    // Read the address, not `params`: on a slow phone `params` lags behind quick taps.
+    const next = new URLSearchParams(window.location.search);
+    const values = value ? toggle(new Set(next.getAll(key)), value) : [];
     next.delete(key);
-    values.forEach((value) => next.append(key, value));
+    values.forEach((v) => next.append(key, v));
     setParams(next, { replace: true });
   };
 
@@ -266,7 +270,7 @@ const Projects = () => {
                 type="button"
                 className="pj-toggle"
                 aria-pressed={types.size === 0}
-                onClick={() => setFilter('type', new Set())}
+                onClick={() => setFilter('type')}
               >
                 {PROJECTS_PAGE.allLabel}
               </button>
@@ -281,7 +285,7 @@ const Projects = () => {
                     aria-pressed={on}
                     disabled={!on && n === 0}
                     title={!on && n === 0 ? PROJECTS_PAGE.noMatchHint : undefined}
-                    onClick={() => setFilter('type', toggle(types, t))}
+                    onClick={() => setFilter('type', t)}
                   >
                     {on ? <Check size={13} aria-hidden="true" /> : null}
                     {typeName(t)}
@@ -296,7 +300,7 @@ const Projects = () => {
                 type="button"
                 className="pj-toggle"
                 aria-pressed={stacks.size === 0}
-                onClick={() => setFilter('stack', new Set())}
+                onClick={() => setFilter('stack')}
               >
                 {PROJECTS_PAGE.allLabel}
               </button>
@@ -311,7 +315,7 @@ const Projects = () => {
                     aria-pressed={on}
                     disabled={!on && n === 0}
                     title={!on && n === 0 ? PROJECTS_PAGE.noMatchHint : undefined}
-                    onClick={() => setFilter('stack', toggle(stacks, s))}
+                    onClick={() => setFilter('stack', s)}
                   >
                     {on ? <Check size={13} aria-hidden="true" /> : null}
                     {s}
