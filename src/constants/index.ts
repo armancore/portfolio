@@ -110,13 +110,6 @@ export const RESUME = {
   view: "View in browser"
 };
 
-export interface HeroRow {
-  id: string;
-  label: string;
-  value: string;
-  href?: string;
-}
-
 export const HERO_XRAY = {
   photoAlt: "Arman Khan",
 
@@ -126,13 +119,8 @@ export const HERO_XRAY = {
     { id: "focus", label: "FOCUS", value: "the part nobody sees: logins, data, APIs" },
     { id: "base", label: "BASE", value: "Kathmandu, Nepal · originally from Damak" },
     { id: "status", label: "STATUS", value: "open to internships · replies within 24 hours" },
-    {
-      id: "contact",
-      label: "CONTACT",
-      value: PERSONAL_INFO.email,
-      href: `mailto:${PERSONAL_INFO.email}`
-    }
-  ] satisfies HeroRow[],
+    { id: "contact", label: "CONTACT", value: PERSONAL_INFO.email }
+  ],
 
   pauseLabel: "Pause the hero animation",
   playLabel: "Play the hero animation"

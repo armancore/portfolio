@@ -1562,6 +1562,34 @@ p, li, dd { text-wrap: pretty; }
   clip-path: inset(0 calc(100% - var(--p) * 1%) 0 0);
 }
 
+/* No animation to reveal the details, so stack them under the photo. */
+.xray-card--static .xray-layer {
+  clip-path: none;
+}
+
+.xray-card--static .xray-layer--surface {
+  height: auto;
+}
+
+.xray-card--static .xray-layer--structure {
+  grid-row: 2;
+}
+
+/* Same layout from the first paint where CSS can detect the setting, so the page does not jump on load. */
+@media (prefers-reduced-motion: reduce), (orientation: landscape) and (max-height: 500px) {
+  .xray-card .xray-layer {
+    clip-path: none;
+  }
+
+  .xray-card .xray-layer--surface {
+    height: auto;
+  }
+
+  .xray-card .xray-layer--structure {
+    grid-row: 2;
+  }
+}
+
 .xray-sweep {
   position: absolute;
   top: 0;
@@ -1640,24 +1668,6 @@ p, li, dd { text-wrap: pretty; }
   line-height: 1.4;
   margin: 0;
   overflow-wrap: anywhere;
-}
-
-.xray-row__link {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--color-chalk-3);
-  transition: text-decoration-color var(--duration-tap) var(--ease-signal);
-}
-
-@media (hover: hover) {
-  .xray-row__link:hover {
-    text-decoration-color: var(--color-chalk);
-  }
-}
-
-.xray-row__link:focus-visible {
-  text-decoration-color: var(--color-chalk);
 }
 
 @container xray (max-width: 360px) {

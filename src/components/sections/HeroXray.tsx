@@ -50,6 +50,7 @@ const HeroXray = () => {
   const [ready, setReady] = useState(false);
 
   const startedAt = useRef<number | null>(null);
+  const skipHold = useRef(false);
   const inView = useRef(false);
   const visible = useRef(true);
   const pausedRef = useRef(false);
@@ -138,12 +139,18 @@ const HeroXray = () => {
   useAnimationFrame((time) => {
     if (!ready || pausedRef.current || !inView.current || !visible.current) return;
 
-    if (startedAt.current === null) startedAt.current = time;
+    if (startedAt.current === null) {
+      // Pressing Play goes straight to the sweep, so the click has a visible effect.
+      startedAt.current = skipHold.current ? time - BEAT.headAppear * 1000 : time;
+      skipHold.current = false;
+    }
     const elapsed = (time - startedAt.current) / 1000;
 
     if (elapsed >= BEAT.loopEnd) {
       write(0, 0);
-      inView.current = false;
+      // Not stored: a finished run should still play on the next visit.
+      pausedRef.current = true;
+      setPaused(true);
       return;
     }
 
@@ -154,7 +161,10 @@ const HeroXray = () => {
     setPaused((previous) => {
       const next = !previous;
       writeStoredPause(next);
-      if (!next) startedAt.current = null;
+      if (!next) {
+        startedAt.current = null;
+        skipHold.current = true;
+      }
       return next;
     });
   };
@@ -162,7 +172,7 @@ const HeroXray = () => {
   return (
     <div
         ref={cardRef}
-        className="xray-card"
+        className={profile.resolved && !profile.motionAllowed ? 'xray-card xray-card--static' : 'xray-card'}
         style={{ '--p': 0 } as React.CSSProperties}
       >
         <div className="xray-layer xray-layer--surface">
@@ -188,26 +198,17 @@ const HeroXray = () => {
           {HERO_XRAY.rows.map((row) => (
             <div key={row.id} className="xray-row">
               <dt className="xray-row__label">{row.label}</dt>
-              <dd className="xray-row__value">
-                {row.href ? (
-                  <a className="xray-row__link" href={row.href}>
-                    {row.value}
-                  </a>
-                ) : (
-                  row.value
-                )}
-              </dd>
+              <dd className="xray-row__value">{row.value}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="xray-sweep" aria-hidden="true" />
+        {profile.motionAllowed ? <div className="xray-sweep" aria-hidden="true" /> : null}
 
         {profile.motionAllowed ? (
           <button
             type="button"
             onClick={togglePause}
-            aria-pressed={paused}
             aria-label={paused ? HERO_XRAY.playLabel : HERO_XRAY.pauseLabel}
             title={paused ? HERO_XRAY.playLabel : HERO_XRAY.pauseLabel}
             data-motion-control
