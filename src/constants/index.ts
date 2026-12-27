@@ -2,43 +2,36 @@ export interface Tag {
   label: string;
 }
 
-export type SkillIconName = "Monitor" | "Server" | "Code2" | "Wrench" | "Network" | "FileText";
 export type SocialIconName = "Github" | "Linkedin" | "Facebook" | "Instagram";
 
 export type ProjectType = "full-stack" | "API" | "tooling";
 
-export type ProjectStatus = "live" | "in-progress" | "archived";
-
 export interface Skill {
   id: number;
   title: string;
-  icon: SkillIconName;
-  description: string;
   tags: Tag[];
 }
 
 export interface Project {
   id: number;
-  slug?: string;
+  slug: string;
   title: string;
   description: string;
   longDescription: string;
   tags: Tag[];
   type: ProjectType;
-  status: ProjectStatus;
+  status: "live";
   badge?: string;
-  liveUrl?: string;
+  liveUrl: string;
   githubUrl?: string;
   featured: boolean;
 }
 
 export interface TimelineEntry {
-  id: number;
   year: string;
   title: string;
   org: string;
   description: string;
-  tags: Tag[];
 }
 
 export interface NavLink {
@@ -93,7 +86,6 @@ export const NAV_COPY = {
 
 // public/resume.pdf is generated from this file's data by `npm run resume`.
 export const RESUME = {
-  label: "Resume",
   file: "/resume.pdf",
   downloadName: "Arman-Khan-Resume.pdf",
   download: "Download resume",
@@ -224,11 +216,9 @@ export const PROJECTS_PAGE = {
     "Real applications I've designed, built, and deployed. Every project represents a problem I found interesting and a skill I wanted to sharpen.",
 
   viewLive: "Live demo",
-  viewPending: "Live demo coming soon",
 
   typeAxisLabel: "Type",
   stackAxisLabel: "Stack",
-  statusAxisLabel: "Status",
   allLabel: "All",
   typeNames: { "full-stack": "Full-stack", API: "API", tooling: "Tooling" },
   // Matched against each project's tags, ignoring version numbers ("React 19" counts as React).
@@ -249,7 +239,6 @@ export const PROJECT_DETAIL = {
   stackLabel: "Stack",
   viewLive: "Live demo",
   viewSource: "Source",
-  notDeployed: "Not deployed yet",
   privateSource: "Private client code",
   factsLabel: "Project details"
 };
@@ -279,8 +268,6 @@ export const SKILLS: Skill[] = [
   {
     id: 1,
     title: "Frontend Development",
-    icon: "Monitor",
-    description: "Building responsive, performant user interfaces with modern frameworks.",
     tags: [
       { label: "React" },
       { label: "Next.js" },
@@ -292,8 +279,6 @@ export const SKILLS: Skill[] = [
   {
     id: 2,
     title: "Backend Development",
-    icon: "Server",
-    description: "Building REST APIs with token-based auth, relational schemas, and request validation.",
     tags: [
       { label: "Node.js" },
       { label: "Express" },
@@ -307,8 +292,6 @@ export const SKILLS: Skill[] = [
   {
     id: 7,
     title: "Databases",
-    icon: "Server",
-    description: "Relational schemas, migrations and caching behind the APIs.",
     tags: [
       { label: "PostgreSQL" },
       { label: "Prisma" },
@@ -319,8 +302,6 @@ export const SKILLS: Skill[] = [
   {
     id: 3,
     title: "Programming Languages",
-    icon: "Code2",
-    description: "Multi-paradigm development across systems and application languages.",
     tags: [
       { label: "JavaScript" },
       { label: "TypeScript" },
@@ -330,8 +311,6 @@ export const SKILLS: Skill[] = [
   {
     id: 4,
     title: "Dev Tools & Workflow",
-    icon: "Wrench",
-    description: "Efficient development workflows with modern tooling and CI/CD.",
     tags: [
       { label: "Git" },
       { label: "GitHub Actions" },
@@ -345,8 +324,6 @@ export const SKILLS: Skill[] = [
   {
     id: 5,
     title: "Networking & Systems",
-    icon: "Network",
-    description: "IT infrastructure fundamentals, networking protocols, and security.",
     tags: [
       { label: "TCP/IP" },
       { label: "DNS & DHCP" },
@@ -358,8 +335,6 @@ export const SKILLS: Skill[] = [
   {
     id: 6,
     title: "Research & Documentation",
-    icon: "FileText",
-    description: "Technical writing, data analysis, and academic research methodology.",
     tags: [
       { label: "Academic writing" },
       { label: "Data analysis" },
@@ -582,84 +557,20 @@ export const PROJECTS: Project[] = [
   }
 ];
 
+// Education, printed on the resume.
 export const TIMELINE: TimelineEntry[] = [
   {
-    id: 6,
-    year: "Jul 2026–Present",
-    title: "Full-Stack with Next.js",
-    org: "Self-Study / Personal Projects",
-    description: "Learning full-stack development with Next.js by building real websites. The first is Kiteen, a website for a shop in Damak built with Next.js, React and PostgreSQL and live at kiteen.com.np.",
-    tags: [
-      { label: "Next.js" },
-      { label: "React" },
-      { label: "PostgreSQL" }
-    ]
-  },
-  {
-    id: 1,
-    year: "2026–Present",
-    title: "Modern Backend Systems",
-    org: "Self-Study",
-    description: "Built TriLearn, a self-hosted college management system with five roles, using React, Node.js, Express, PostgreSQL, Prisma and JWT authentication, plus an Expo app for students.",
-    tags: [
-      { label: "Prisma" },
-      { label: "Express" },
-      { label: "Node.js" },
-      { label: "PostgreSQL" },
-      { label: "React" }
-    ]
-  },
-  {
-    id: 2,
-    year: "Dec 2025–Present",
-    title: "Full-Stack Project Development",
-    org: "Self-directed / Personal Projects",
-    description: "Built and deployed production web applications while strengthening frontend architecture, API integration, authentication systems, and modern deployment workflows.",
-    tags: [
-      { label: "React" },
-      { label: "Prisma" },
-      { label: "PostgreSQL" },
-      { label: "GitHub Actions" },
-      { label: "API Integration" }
-    ]
-  },
-  {
-    id: 3,
     year: "2024–Present",
     title: "Bachelor of Information Technology",
     org: "Texas College of Management and IT",
-    description: "Studying software engineering, networking, cybersecurity, databases, and research methodology. Building a strong theoretical foundation alongside hands-on project work.",
-    tags: [
-      { label: "Software Engineering" },
-      { label: "Networking" },
-      { label: "Cybersecurity" },
-      { label: "Databases" }
-    ]
+    description: "Studying software engineering, networking, cybersecurity, databases, and research methodology. Building a strong theoretical foundation alongside hands-on project work."
   },
   {
-    id: 4,
     year: "2022–2024",
     title: "+2 Science",
     org: "Damak Multiple Campus",
-    description: "Completed my higher secondary science background with a focus on analytical thinking, academic discipline, and a stronger foundation for future IT studies.",
-    tags: [
-      { label: "Science" },
-      { label: "Higher Secondary" },
-      { label: "Academic Foundation" }
-    ]
-  },
-  {
-    id: 5,
-    year: "Up to SEE",
-    title: "Secondary Education Examination",
-    org: "Brighter Star English School",
-    description: "Completed my SEE and built the study habits, curiosity, and confidence that later pushed me toward technology and software development.",
-    tags: [
-      { label: "SEE" },
-      { label: "School Education" },
-      { label: "Early Foundation" }
-    ]
-  },
+    description: "Completed my higher secondary science background with a focus on analytical thinking, academic discipline, and a stronger foundation for future IT studies."
+  }
 ];
 
 export const CONTACT_LINKS: ContactLink[] = [

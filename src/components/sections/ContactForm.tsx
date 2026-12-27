@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from '@formspree/react';
 import { AlertCircle, CheckCircle, Send } from 'lucide-react';
 import { m } from 'motion/react';
@@ -45,22 +45,31 @@ const FormNotice = ({ heading, body }: { heading: string; body: string }) => (
   </div>
 );
 
-const ContactFormFields = ({ formId }: { formId: string }) => {
-  const [state, handleSubmit] = useForm(formId);
-  const formRef = useRef<HTMLFormElement | null>(null);
+// Sending removes the focused button, so focus moves to the confirmation instead of the top of the page.
+const focusOnMount = (element: HTMLElement | null) => element?.focus();
 
-  const [dismissed, setDismissed] = useState(false);
+const ContactFormFields = ({ formId, onSendAnother }: { formId: string; onSendAnother: () => void }) => {
+  const [state, handleSubmit] = useForm(formId);
 
   // useForm reports failures only through state.errors; its submit handler returns nothing.
   const hardFailure = !state.submitting && (state.errors?.getFormErrors().length ?? 0) > 0;
   const fieldErrors = (field: string) => (state.errors?.getFieldErrors(field) ?? []).map((e) => e.message);
 
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    setDismissed(false);
-    return handleSubmit(event);
-  };
-
-  const showSuccess = state.succeeded && !dismissed;
+  // Shown in place of the form, so the same message cannot be sent twice.
+  if (state.succeeded) {
+    return (
+      <div ref={focusOnMount} tabIndex={-1} className="panel p-6" role="status">
+        <p className="text-verified text-sm font-semibold flex items-center gap-2 mb-2">
+          <CheckCircle size={16} aria-hidden="true" />
+          {CONTACT_FORM_COPY.successHeading}
+        </p>
+        <p className="text-chalk-2 text-sm leading-7 mb-4">{CONTACT_FORM_COPY.successBody}</p>
+        <button type="button" className="pj-toggle" onClick={onSendAnother}>
+          {CONTACT_FORM_COPY.sendAnother}
+        </button>
+      </div>
+    );
+  }
 
   const field = (name: string, label: string, placeholder: string, type = 'text') => {
     const errors = fieldErrors(name);
@@ -89,26 +98,6 @@ const ContactFormFields = ({ formId }: { formId: string }) => {
 
   return (
     <m.div variants={revealBody} initial="hidden" whileInView="show" viewport={viewport}>
-      {showSuccess ? (
-        <div className="panel p-6 mb-4" role="status">
-          <p className="text-verified text-sm font-semibold flex items-center gap-2 mb-2">
-            <CheckCircle size={16} aria-hidden="true" />
-            {CONTACT_FORM_COPY.successHeading}
-          </p>
-          <p className="text-chalk-2 text-sm leading-7 mb-4">{CONTACT_FORM_COPY.successBody}</p>
-          <button
-            type="button"
-            className="pj-toggle"
-            onClick={() => {
-              setDismissed(true);
-              formRef.current?.reset();
-            }}
-          >
-            {CONTACT_FORM_COPY.sendAnother}
-          </button>
-        </div>
-      ) : null}
-
       {hardFailure ? (
         <div className="mb-4" role="alert">
           <FormNotice heading={CONTACT_FORM_COPY.errorHeading} body={CONTACT_FORM_COPY.errorBody} />
@@ -118,7 +107,7 @@ const ContactFormFields = ({ formId }: { formId: string }) => {
       <div className="panel p-6 lg:p-8">
         <h2 className="font-display text-xl font-bold text-chalk mb-6">{CONTACT_FORM_COPY.heading}</h2>
 
-        <form ref={formRef} onSubmit={onSubmit} aria-busy={state.submitting || undefined}>
+        <form onSubmit={handleSubmit} aria-busy={state.submitting || undefined}>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             {field('name', CONTACT_FORM_COPY.nameLabel, CONTACT_FORM_COPY.namePlaceholder)}
             {field('email', CONTACT_FORM_COPY.emailLabel, CONTACT_FORM_COPY.emailPlaceholder, 'email')}
@@ -172,6 +161,8 @@ const ContactFormFields = ({ formId }: { formId: string }) => {
 };
 
 const ContactForm = () => {
+  // A new key gives each message its own form state, so an earlier success cannot hide a later failure.
+  const [round, setRound] = useState(0);
   if (!FORMSPREE_FORM_ID) {
     return (
       <m.div variants={revealBody} initial="hidden" whileInView="show" viewport={viewport}>
@@ -183,7 +174,7 @@ const ContactForm = () => {
     );
   }
 
-  return <ContactFormFields formId={FORMSPREE_FORM_ID} />;
+  return <ContactFormFields key={round} formId={FORMSPREE_FORM_ID} onSendAnother={() => setRound((n) => n + 1)} />;
 };
 
 export default ContactForm;

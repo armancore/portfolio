@@ -32,7 +32,13 @@ const Navbar = () => {
     root.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
 
+    // The toggle is hidden from 768px up, so rotating a phone would leave no way to close the menu.
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const close = () => setIsMenuOpen(false);
+    desktop.addEventListener('change', close);
+
     return () => {
+      desktop.removeEventListener('change', close);
       root.style.overflow = previousRoot;
       document.body.style.overflow = previousBody;
       window.scrollTo({ top: restoreTo, behavior: 'instant' });

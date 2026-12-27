@@ -16,7 +16,7 @@ const MAX_NODES = 150;
 const AREA_PER_NODE = 9000;
 const MAX_DT = 0.05;
 const MAX_DPR = 2;
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+const MIN_FRAME_MS = 30; // about 30 draws a second; nodes move too slowly for more to show
 
 // Chromium hands back oklch() from getComputedStyle, so let the canvas resolve the token to sRGB.
 const readToken = (probe: CanvasRenderingContext2D, name: string): Rgb => {
@@ -43,7 +43,7 @@ const createNode = (width: number, height: number): NetworkNode => {
 };
 
 // Faint drifting nodes linked by proximity; nodes near the pointer reach out to it in the accent colour.
-const NetworkBackground = () => {
+const NetworkBackground = ({ animated }: { animated: boolean }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -52,7 +52,6 @@ const NetworkBackground = () => {
     const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     if (!canvas || !ctx || !probe) return undefined;
 
-    const motionQuery = window.matchMedia(REDUCED_MOTION);
     let width = 0;
     let height = 0;
     let nodes: NetworkNode[] = [];
@@ -148,11 +147,12 @@ const NetworkBackground = () => {
     };
 
     const tick = (time: number) => {
+      frameId = window.requestAnimationFrame(tick);
+      if (lastTime && time - lastTime < MIN_FRAME_MS) return;
       const dt = lastTime ? Math.min((time - lastTime) / 1000, MAX_DT) : 0;
       lastTime = time;
       step(dt);
       draw();
-      frameId = window.requestAnimationFrame(tick);
     };
 
     const stop = () => {
@@ -162,14 +162,14 @@ const NetworkBackground = () => {
     };
 
     const start = () => {
-      if (frameId !== null || document.hidden || motionQuery.matches) return;
+      if (frameId !== null || document.hidden || !animated) return;
       frameId = window.requestAnimationFrame(tick);
     };
 
-    // Reduced motion and hidden tabs get a still frame; everything else runs the loop.
+    // Reduced motion, data saver, weak devices and hidden tabs get a still frame; everything else runs the loop.
     const sync = () => {
       if (!booted) return;
-      if (motionQuery.matches || document.hidden) {
+      if (!animated || document.hidden) {
         stop();
         draw();
       } else {
@@ -222,7 +222,6 @@ const NetworkBackground = () => {
     window.addEventListener('pointercancel', clearPointer, { passive: true });
     root.addEventListener('pointerleave', clearPointer);
     document.addEventListener('visibilitychange', sync);
-    motionQuery.addEventListener('change', sync);
 
     return () => {
       if (hasIdleCallback) window.cancelIdleCallback(bootId);
@@ -235,9 +234,8 @@ const NetworkBackground = () => {
       window.removeEventListener('pointercancel', clearPointer);
       root.removeEventListener('pointerleave', clearPointer);
       document.removeEventListener('visibilitychange', sync);
-      motionQuery.removeEventListener('change', sync);
     };
-  }, []);
+  }, [animated]);
 
   return (
     <div className="network-bg" aria-hidden="true">

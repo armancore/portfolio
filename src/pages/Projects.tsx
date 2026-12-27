@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { m } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Check, ExternalLink, Github } from 'lucide-react';
+import { ArrowRight, Check, ExternalLink, Github } from 'lucide-react';
 import PageMeta from '../components/seo/PageMeta';
 import { PROJECTS, PROJECTS_PAGE } from '../constants';
-import type { Project, ProjectStatus, ProjectType } from '../constants';
+import type { Project, ProjectType } from '../constants';
 import {
   DURATION,
   EASE,
@@ -25,14 +25,11 @@ const VISIBLE_TAGS = 3;
 const usesStack = (p: Project, stack: string) =>
   p.tags.some((t) => t.label.toLowerCase().startsWith(stack.toLowerCase()));
 
-const matches = (p: Project, types: Set<ProjectType>, stacks: Set<string>, statuses: Set<ProjectStatus>) =>
+const matches = (p: Project, types: Set<ProjectType>, stacks: Set<string>) =>
   (!types.size || types.has(p.type)) &&
-  (!statuses.size || statuses.has(p.status)) &&
   (!stacks.size || [...stacks].some((s) => usesStack(p, s)));
 
 const typeAxis = [...new Set(PROJECTS.map((p) => p.type))] as ProjectType[];
-
-const statusAxis = [...new Set(PROJECTS.map((p) => p.status))] as ProjectStatus[];
 
 const stackAxis = PROJECTS_PAGE.stackFilters.filter((s) => PROJECTS.some((p) => usesStack(p, s)));
 
@@ -50,9 +47,6 @@ const toggle = <T,>(set: Set<T>, value: T) => {
 
 const ProjectCard = ({ project, index, wide }: { project: Project; index: number; wide: boolean }) => {
   const extra = project.tags.length - VISIBLE_TAGS;
-  const detailHref = project.slug ? `/projects/${project.slug}` : null;
-  const externalHref = project.liveUrl ?? project.githubUrl;
-  const isLive = project.status === 'live';
 
   const body = (
     <>
@@ -61,14 +55,14 @@ const ProjectCard = ({ project, index, wide }: { project: Project; index: number
           <span
             style={{
               ...monoLabel,
-              color: isLive ? 'var(--color-verified)' : 'var(--color-chalk-3)',
+              color: 'var(--color-verified)',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 'calc(var(--spacing) * 2)',
             }}
           >
-            <span className={isLive ? 'status-dot' : 'status-dot status-dot--idle'} aria-hidden="true" />
-            {project.status.replace('-', ' ')}
+            <span className="status-dot" aria-hidden="true" />
+            {project.status}
           </span>
           {project.badge ? (
             <span style={{ ...chip, color: 'var(--color-signal)', borderColor: 'var(--color-signal)' }}>
@@ -123,21 +117,17 @@ const ProjectCard = ({ project, index, wide }: { project: Project; index: number
             marginTop: 'calc(var(--spacing) * 4)',
           }}
         >
-          {project.liveUrl ? (
-            <span
-              style={{
-                ...monoLabel,
-                color: 'var(--color-verified)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 'calc(var(--spacing) * 1.5)',
-              }}
-            >
-              {PROJECTS_PAGE.viewLive} <ExternalLink size={11} />
-            </span>
-          ) : (
-            <span style={monoLabel}>{PROJECTS_PAGE.viewPending}</span>
-          )}
+          <span
+            style={{
+              ...monoLabel,
+              color: 'var(--color-verified)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 'calc(var(--spacing) * 1.5)',
+            }}
+          >
+            {PROJECTS_PAGE.viewLive} <ExternalLink size={11} />
+          </span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'calc(var(--spacing) * 2)' }}>
             {project.githubUrl ? (
               <span style={{ ...monoLabel, display: 'inline-flex', alignItems: 'center' }}>
@@ -145,11 +135,7 @@ const ProjectCard = ({ project, index, wide }: { project: Project; index: number
               </span>
             ) : null}
 
-            {detailHref ? (
-              <ArrowRight className="pj-card__go" size={13} aria-hidden="true" />
-            ) : (
-              <ArrowUpRight className="pj-card__go" size={13} aria-hidden="true" />
-            )}
+            <ArrowRight className="pj-card__go" size={13} aria-hidden="true" />
           </span>
         </div>
       </div>
@@ -167,50 +153,36 @@ const ProjectCard = ({ project, index, wide }: { project: Project; index: number
     className: wide ? 'panel pj-card pj-card--wide' : 'panel pj-card',
   };
 
-  if (detailHref) {
-    return (
-      <MotionLink {...motionProps} to={detailHref}>
-        {body}
-      </MotionLink>
-    );
-  }
-
-  return externalHref ? (
-    <m.a {...motionProps} href={externalHref} target="_blank" rel="noopener noreferrer">
+  return (
+    <MotionLink {...motionProps} to={`/projects/${project.slug}`}>
       {body}
-    </m.a>
-  ) : (
-    <m.article {...motionProps}>{body}</m.article>
+    </MotionLink>
   );
 };
 
 const Projects = () => {
   const [types, setTypes] = useState<Set<ProjectType>>(new Set());
   const [stacks, setStacks] = useState<Set<string>>(new Set());
-  const [statuses, setStatuses] = useState<Set<ProjectStatus>>(new Set());
 
-  const active = types.size + stacks.size + statuses.size > 0;
+  const active = types.size + stacks.size > 0;
 
   const filtered = useMemo(
-    () => PROJECTS.filter((p) => matches(p, types, stacks, statuses)),
-    [types, stacks, statuses]
+    () => PROJECTS.filter((p) => matches(p, types, stacks)),
+    [types, stacks]
   );
 
   const countFor = useMemo(() => {
     return {
       type: (t: ProjectType) =>
-        PROJECTS.filter((p) => matches(p, new Set([t]), stacks, statuses)).length,
+        PROJECTS.filter((p) => matches(p, new Set([t]), stacks)).length,
       stack: (s: string) =>
-        PROJECTS.filter((p) => matches(p, types, new Set([s]), statuses)).length,
-      status: (s: ProjectStatus) =>
-        PROJECTS.filter((p) => matches(p, types, stacks, new Set([s]))).length,
+        PROJECTS.filter((p) => matches(p, types, new Set([s]))).length,
     };
-  }, [types, stacks, statuses]);
+  }, [types, stacks]);
 
   const reset = () => {
     setTypes(new Set());
     setStacks(new Set());
-    setStatuses(new Set());
   };
 
   return (
@@ -331,38 +303,6 @@ const Projects = () => {
                 );
               })}
             </div>
-
-            {statusAxis.length > 1 ? (
-              <div className="pj-axis" role="group" aria-label={PROJECTS_PAGE.statusAxisLabel}>
-                <span className="pj-axis__label" aria-hidden="true">{PROJECTS_PAGE.statusAxisLabel}</span>
-                <button
-                  type="button"
-                  className="pj-toggle"
-                  aria-pressed={statuses.size === 0}
-                  onClick={() => setStatuses(new Set())}
-                >
-                  {PROJECTS_PAGE.allLabel}
-                </button>
-                {statusAxis.map((s) => {
-                  const n = countFor.status(s);
-                  const on = statuses.has(s);
-                  return (
-                    <button
-                      key={s}
-                      type="button"
-                      className="pj-toggle"
-                      aria-pressed={on}
-                      disabled={!on && n === 0}
-                      title={!on && n === 0 ? PROJECTS_PAGE.noMatchHint : undefined}
-                      onClick={() => setStatuses((prev) => toggle(prev, s))}
-                    >
-                      {on ? <Check size={13} aria-hidden="true" /> : null}
-                      {s}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : null}
           </div>
 
           <div className="pj-results">

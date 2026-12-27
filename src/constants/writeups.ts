@@ -68,6 +68,36 @@ export const PROJECT_WRITEUPS: Record<string, WriteupSection[]> = {
     },
   ],
 
+  kiteen: [
+    {
+      heading: "What it does",
+      paragraphs: [
+        "Kiteen is the online store for a kids' clothing, toy and baby care shop in Damak. Shoppers filter by price, age, gender and brand, choose a size and colour with its own stock count, and order with Cash on Delivery. The store works in English and Nepali.",
+        "Anyone can browse and fill a cart. When they sign in, that cart is merged with the one saved in their account, so it follows them to another phone or computer.",
+      ],
+    },
+    {
+      heading: "Running the shop",
+      paragraphs: [
+        "The owner manages products, orders, categories, banners and delivery charges from an admin panel, and can switch on festival themes for Dashain, Tihar and other holidays.",
+        "Shop staff get a separate, simpler screen made for a phone, where they add products with photos and update prices and stock. New products from staff wait for the owner's approval unless the owner turns that off.",
+      ],
+    },
+    {
+      heading: "Orders that stay correct",
+      paragraphs: [
+        "The server never trusts a price sent by the browser. It works out the total again from the database, including delivery, which can use Nepal Can Move's rate for the parcel's weight and the customer's branch.",
+        "Stock is reduced inside a database transaction, and only if enough is left. If two people order the last item at the same moment, one order goes through and the other shopper is told it just sold out.",
+      ],
+    },
+    {
+      heading: "How it is built",
+      paragraphs: [
+        "It uses Next.js, TypeScript, Tailwind CSS and PostgreSQL with Prisma. Clerk handles sign-in, and Zod checks the data people submit. The site runs on Vercel, with the database on Neon.",
+      ],
+    },
+  ],
+
   "weather-intelligence-platform": [
     {
       heading: "What it does",

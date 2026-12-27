@@ -134,7 +134,7 @@ const PAGE_ROUTES: RouteMeta[] = [
         ...webPage('CollectionPage', '/projects', PROJECTS_TITLE, PROJECTS_DESCRIPTION),
         mainEntity: {
           '@type': 'ItemList',
-          itemListElement: PROJECTS.filter((p) => p.slug).map((p, i) => ({
+          itemListElement: PROJECTS.map((p, i) => ({
             '@type': 'ListItem',
             position: i + 1,
             name: p.title,
@@ -193,9 +193,9 @@ const PROJECT_SEARCH_TITLES: Record<string, string> = {
   portfolio: 'Portfolio Site Built with React & Vite',
 };
 
-export const PROJECT_ROUTES: RouteMeta[] = PROJECTS.filter((p) => p.slug).map((p) => ({
+export const PROJECT_ROUTES: RouteMeta[] = PROJECTS.map((p) => ({
   path: `/projects/${p.slug}`,
-  title: `${PROJECT_SEARCH_TITLES[p.slug!] ?? p.title} | Arman Khan`,
+  title: `${PROJECT_SEARCH_TITLES[p.slug] ?? p.title} | Arman Khan`,
   shareTitle: `${p.title} — ${p.type} project by Arman Khan`,
   description: p.description,
   file: `projects/${p.slug}.html`,
@@ -209,7 +209,7 @@ export const PROJECT_ROUTES: RouteMeta[] = PROJECTS.filter((p) => p.slug).map((p
       operatingSystem: 'Web',
       keywords: p.tags.map((t) => t.label).join(', '),
       author: { '@type': 'Person', '@id': PERSON_ID, name: PERSONAL_INFO.name, url: `${ORIGIN}/` },
-      ...(p.liveUrl ? { sameAs: p.liveUrl } : {}),
+      sameAs: p.liveUrl,
       ...(p.githubUrl ? { codeRepository: p.githubUrl } : {}),
     },
     breadcrumb([

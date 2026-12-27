@@ -47,7 +47,9 @@ test('a field error shows beside its field, without the failure notice', () => {
   assert.doesNotMatch(html, /Message not sent/);
 });
 
-test('no error shows before or after a successful send', () => {
+test('a successful send replaces the form, so it cannot be sent twice', () => {
   assert.doesNotMatch(render({}), /Message not sent/);
-  assert.match(render({ succeeded: true }), /Message sent/);
+  const html = render({ succeeded: true });
+  assert.match(html, /Message sent/);
+  assert.doesNotMatch(html, /<form/);
 });

@@ -14,7 +14,7 @@ const ProjectDetail = () => {
 
   if (!project) return <NotFound />;
 
-  const writeup = PROJECT_WRITEUPS[project.slug ?? ''] ?? [];
+  const writeup = PROJECT_WRITEUPS[project.slug] ?? [];
 
   return (
     <div style={{ minHeight: '100svh' }}>
@@ -82,13 +82,9 @@ const ProjectDetail = () => {
             <aside className="project-layout__aside" aria-label={PROJECT_DETAIL.factsLabel}>
               <div className="panel project-facts">
                 <div style={{ display: 'grid', gap: 'calc(var(--spacing) * 3)', marginBottom: 'calc(var(--spacing) * 6)' }}>
-                  {project.liveUrl ? (
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                      {PROJECT_DETAIL.viewLive} <ExternalLink size={14} aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <span style={monoLabel}>{PROJECT_DETAIL.notDeployed}</span>
-                  )}
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                    {PROJECT_DETAIL.viewLive} <ExternalLink size={14} aria-hidden="true" />
+                  </a>
                   {project.githubUrl ? (
                     <a
                       href={project.githubUrl}
@@ -120,7 +116,7 @@ const ProjectDetail = () => {
                         color: 'var(--color-chalk)',
                       }}
                     >
-                      <span className={project.status === 'live' ? 'status-dot' : 'status-dot status-dot--idle'} aria-hidden="true" />
+                      <span className="status-dot" aria-hidden="true" />
                       {project.status}
                     </dd>
                   </div>

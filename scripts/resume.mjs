@@ -70,7 +70,7 @@ const PROJECT_POINTS = {
     'Runs with Docker Compose; every push is checked by a GitHub Actions CI pipeline.',
   ],
   kiteen: [
-    'Shop staff manage products, orders and categories themselves from the admin panel.',
+    'The owner manages products, orders and categories from an admin panel, and staff add products from their phones.',
     'Delivery charges by zone and product weight, with orders sent to the Nepal Can Move courier.',
   ],
   'sajilo-bus-ticketing': [

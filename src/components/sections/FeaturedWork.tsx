@@ -30,26 +30,22 @@ const FeaturedWork = () => {
         gap: "calc(var(--spacing) * 3)",
       }}
     >
-      {p.liveUrl ? (
-        <a
-          href={p.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "calc(var(--spacing) * 1.5)",
-            fontSize: "var(--text-sm)",
-            color: "var(--color-verified)",
-            textDecoration: "none",
-          }}
-        >
-          <span className="status-dot" />
-          Live Demo <ExternalLink size={11} />
-        </a>
-      ) : (
-        <span style={chip}>{p.status || "In Progress"}</span>
-      )}
+      <a
+        href={p.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "calc(var(--spacing) * 1.5)",
+          fontSize: "var(--text-sm)",
+          color: "var(--color-verified)",
+          textDecoration: "none",
+        }}
+      >
+        <span className="status-dot" />
+        Live Demo <ExternalLink size={11} />
+      </a>
       <span
         style={{
           display: "inline-flex",
@@ -57,21 +53,19 @@ const FeaturedWork = () => {
           gap: "calc(var(--spacing) * 4)",
         }}
       >
-        {p.slug ? (
-          <Link
-            to={`/projects/${p.slug}`}
-            className="link-quiet"
-            style={{
-              ...monoLabel,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "calc(var(--spacing))",
-              textDecoration: "none",
-            }}
-          >
-            {HOME_PAGE.workDetails} <ArrowRight size={12} />
-          </Link>
-        ) : null}
+        <Link
+          to={`/projects/${p.slug}`}
+          className="link-quiet"
+          style={{
+            ...monoLabel,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "calc(var(--spacing))",
+            textDecoration: "none",
+          }}
+        >
+          {HOME_PAGE.workDetails} <ArrowRight size={12} />
+        </Link>
         {p.githubUrl ? (
           <a
             href={p.githubUrl}
@@ -156,7 +150,7 @@ const FeaturedWork = () => {
                 }}
               >
                 <span style={chip}>{p.type}</span>
-                {p.status ? <span style={chip}>{p.status}</span> : null}
+                <span style={chip}>{p.status}</span>
               </div>
 
               <h3
@@ -169,17 +163,13 @@ const FeaturedWork = () => {
                   margin: "calc(var(--spacing) * 4) 0 calc(var(--spacing) * 2)",
                 }}
               >
-                {p.slug ? (
-                  <Link
-                    to={`/projects/${p.slug}`}
-                    className="link-quiet"
-                    style={{ color: "inherit", textDecoration: "none" }}
-                  >
-                    {p.title}
-                  </Link>
-                ) : (
-                  p.title
-                )}
+                <Link
+                  to={`/projects/${p.slug}`}
+                  className="link-quiet"
+                  style={{ color: "inherit", textDecoration: "none" }}
+                >
+                  {p.title}
+                </Link>
               </h3>
               <p
                 style={{

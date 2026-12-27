@@ -125,12 +125,11 @@ const main = async () => {
   }
 
   const indexable = ROUTES.filter((r) => r.file && !r.noindex);
-  const lastmod = new Date().toISOString().slice(0, 10);
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...indexable.map(
-      (r) => `  <url><loc>${SITE_ORIGIN}${r.path === '/' ? '/' : r.path}</loc><lastmod>${lastmod}</lastmod></url>`
+      (r) => `  <url><loc>${SITE_ORIGIN}${r.path === '/' ? '/' : r.path}</loc></url>`
     ),
     '</urlset>',
     '',

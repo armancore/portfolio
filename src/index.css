@@ -73,8 +73,6 @@
 
   --duration-tap: 120ms;
   --duration-move: 240ms;
-  --duration-enter: 320ms;
-  --duration-stage: 2400ms;
 }
 
 /* Light palette: same token names, so every utility and component follows the switch. */
@@ -187,27 +185,10 @@ p, li, dd { text-wrap: pretty; }
 
 .skip-link:focus-visible { transform: translateY(0); }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
 .panel {
   background: var(--color-panel);
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-lg);
-}
-
-.rule {
-  border: 0;
-  border-top: 1px solid var(--color-rule);
 }
 
 .link-quiet {
@@ -1190,7 +1171,6 @@ p, li, dd { text-wrap: pretty; }
   border-bottom-color: var(--color-signal);
 }
 
-/* Phones switch theme from the sheet; the navbar keeps only the menu button. */
 /* Phones show the theme toggle only beside the close button while the menu is open. */
 .theme-toggle.nav-actions__theme {
   display: none;
@@ -1776,8 +1756,6 @@ p, li, dd { text-wrap: pretty; }
   background: var(--color-verified);
 }
 
-.status-dot--idle { background: var(--color-chalk-3); }
-
 ::selection {
   background: var(--color-signal);
   color: var(--color-on-signal);
@@ -1827,14 +1805,27 @@ p, li, dd { text-wrap: pretty; }
 }
 
 @media (forced-colors: active) {
-  .panel, .rule { border-color: CanvasText; }
+  .panel { border-color: CanvasText; }
   :focus-visible { outline-color: Highlight; }
   .status-dot { background: CanvasText; }
 }
 
 @media print {
   nav, footer, .skip-link, [data-motion-control] { display: none !important; }
+  :root {
+    --color-void: #fff;
+    --color-panel: #fff;
+    --color-panel-2: #fff;
+    --color-chalk: #000;
+    --color-chalk-2: #333;
+    --color-chalk-3: #555;
+    --color-signal: oklch(0.50 0.15 48);
+    --color-verified: oklch(0.46 0.11 158);
+  }
   body { background: #fff; color: #000; }
+  /* Sections not scrolled to yet are still waiting to fade in; print them anyway. */
+  main [style*='opacity'],
+  main [style*='transform'] { opacity: 1 !important; transform: none !important; }
   .panel { border: 1px solid #000; }
 }
 

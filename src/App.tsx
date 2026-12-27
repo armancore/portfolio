@@ -156,7 +156,7 @@ const AppContent = ({ pages }: AppProps) => {
     <LazyMotion features={domAnimation} strict>
       <div className="min-h-svh bg-void text-chalk-2 relative">
         <ScrollToTop />
-        <NetworkBackground />
+        <NetworkBackground animated={device.motionAllowed} />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
