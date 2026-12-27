@@ -9,9 +9,10 @@
     "images": "node scripts/images.mjs",
     "assets": "npm run fonts && npm run images && npm run favicon",
     "prebuild": "npm run assets",
-    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "npm run typecheck && npm run lint && npm test && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "test": "node --test scripts/contact-form.test.mjs",
     "preview": "vite preview",
     "favicon": "node scripts/favicon.mjs",
     "resume": "node scripts/resume.mjs"
@@ -49,7 +50,6 @@
     "tailwindcss": "^4.1.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.58.2",
-    "vite": "^7.0.0",
-    "vite-plugin-compression": "^0.5.1"
+    "vite": "^7.0.0"
   }
 }

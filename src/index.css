@@ -1576,7 +1576,7 @@ p, li, dd { text-wrap: pretty; }
 }
 
 /* Same layout from the first paint where CSS can detect the setting, so the page does not jump on load. */
-@media (prefers-reduced-motion: reduce), (orientation: landscape) and (max-height: 500px) {
+@media print, (prefers-reduced-motion: reduce), (orientation: landscape) and (max-height: 500px) {
   .xray-card .xray-layer {
     clip-path: none;
   }
@@ -1727,11 +1727,6 @@ p, li, dd { text-wrap: pretty; }
 }
 
 @media print {
-  
-  .xray-card {
-    --p: 50 !important;
-  }
-
   .xray-sweep,
   .xray-pause {
     display: none;

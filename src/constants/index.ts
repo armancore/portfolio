@@ -4,7 +4,6 @@ export interface Tag {
 
 export type SkillIconName = "Monitor" | "Server" | "Code2" | "Wrench" | "Network" | "FileText";
 export type SocialIconName = "Github" | "Linkedin" | "Facebook" | "Instagram";
-export type ContactIconName = "Mail" | SocialIconName;
 
 export type ProjectType = "full-stack" | "API" | "tooling";
 
@@ -57,22 +56,16 @@ export interface ContactLink {
   label: string;
   sublabel: string;
   href: string;
-  iconName: ContactIconName;
 }
 
 
 export const PERSONAL_INFO = {
   name: "Arman Khan",
-  role: "Building full-stack web applications",
-  context: "IT student in Kathmandu",
-  tagline: "Building things that live on the internet.",
   email: "contact@armankhan.com.np",
   location: "Kathmandu, Nepal",
   hometown: "Damak, Jhapa, Nepal",
   institution: "Texas College of Management and IT",
   degree: "Bachelor of Information Technology",
-  status: "Open to Opportunities",
-  responseTime: "Within 24 hours",
   intro:
     "I build full-stack web applications — the interface people use and the systems behind it. The interesting part is making both hold up when someone uses them in a way you didn't plan for."
 };
@@ -200,7 +193,6 @@ export const ABOUT_PAGE = {
   ],
 
   skillsHeading: "The stack, in full",
-  skillsAside: "The fuller breakdown behind the four areas on the home page.",
 
   workHeading: "Three things I hold to",
   values: [
@@ -674,20 +666,17 @@ export const CONTACT_LINKS: ContactLink[] = [
   {
     label: PERSONAL_INFO.email,
     sublabel: "Fastest response",
-    href: `mailto:${PERSONAL_INFO.email}`,
-    iconName: "Mail"
+    href: `mailto:${PERSONAL_INFO.email}`
   },
   {
     label: "github.com/armancore",
     sublabel: "Code and commits",
-    href: "https://github.com/armancore",
-    iconName: "Github"
+    href: "https://github.com/armancore"
   },
   {
     label: "linkedin.com/in/armankhan-dev",
     sublabel: "Work history",
-    href: "https://www.linkedin.com/in/armankhan-dev/",
-    iconName: "Linkedin"
+    href: "https://www.linkedin.com/in/armankhan-dev/"
   }
 ];
 

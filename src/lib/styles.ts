@@ -30,24 +30,8 @@ export const sectionHeading: React.CSSProperties = {
   color: 'var(--color-chalk)',
 };
 
-export const asideCopy: React.CSSProperties = {
-  fontSize: 'var(--text-sm)',
-  color: 'var(--color-chalk-2)',
-  maxWidth: '34ch',
-  lineHeight: 1.6,
-};
-
 export const monoLabel: React.CSSProperties = {
   fontFamily: 'var(--font-mono)',
   fontSize: 'var(--text-xs)',
   color: 'var(--color-chalk-3)',
-};
-
-export const namePlate: React.CSSProperties = {
-  fontFamily: 'var(--font-display)',
-  fontWeight: 700,
-  fontSize: 'var(--text-lg)',
-  color: 'var(--color-chalk)',
-  letterSpacing: '-0.015em',
-  marginBottom: '12px',
 };

@@ -25,6 +25,11 @@ const VISIBLE_TAGS = 3;
 const usesStack = (p: Project, stack: string) =>
   p.tags.some((t) => t.label.toLowerCase().startsWith(stack.toLowerCase()));
 
+const matches = (p: Project, types: Set<ProjectType>, stacks: Set<string>, statuses: Set<ProjectStatus>) =>
+  (!types.size || types.has(p.type)) &&
+  (!statuses.size || statuses.has(p.status)) &&
+  (!stacks.size || [...stacks].some((s) => usesStack(p, s)));
+
 const typeAxis = [...new Set(PROJECTS.map((p) => p.type))] as ProjectType[];
 
 const statusAxis = [...new Set(PROJECTS.map((p) => p.status))] as ProjectStatus[];
@@ -187,29 +192,11 @@ const Projects = () => {
   const active = types.size + stacks.size + statuses.size > 0;
 
   const filtered = useMemo(
-    () =>
-      PROJECTS.filter((p) => {
-        if (types.size && !types.has(p.type)) return false;
-        if (statuses.size && !statuses.has(p.status)) return false;
-        if (stacks.size && ![...stacks].some((s) => usesStack(p, s))) return false;
-        return true;
-      }),
+    () => PROJECTS.filter((p) => matches(p, types, stacks, statuses)),
     [types, stacks, statuses]
   );
 
   const countFor = useMemo(() => {
-    const matches = (
-      p: Project,
-      t: Set<ProjectType>,
-      st: Set<string>,
-      s: Set<ProjectStatus>
-    ) => {
-      if (t.size && !t.has(p.type)) return false;
-      if (s.size && !s.has(p.status)) return false;
-      if (st.size && ![...st].some((stack) => usesStack(p, stack))) return false;
-      return true;
-    };
-
     return {
       type: (t: ProjectType) =>
         PROJECTS.filter((p) => matches(p, new Set([t]), stacks, statuses)).length,

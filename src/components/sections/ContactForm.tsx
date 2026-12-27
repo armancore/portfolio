@@ -49,40 +49,15 @@ const ContactFormFields = ({ formId }: { formId: string }) => {
   const [state, handleSubmit] = useForm(formId);
   const formRef = useRef<HTMLFormElement | null>(null);
 
-  const [hardFailure, setHardFailure] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
-  const fieldErrors = (field: string): string[] => {
-    const errors = state.errors as unknown;
-    if (!errors) return [];
-    if (typeof (errors as { getFieldErrors?: unknown }).getFieldErrors === 'function') {
-      const found = (errors as { getFieldErrors: (f: string) => { message: string }[] }).getFieldErrors(field);
-      return (found ?? []).map((e) => e.message);
-    }
-    if (Array.isArray(errors)) {
-      return (errors as { field?: string; message: string }[])
-        .filter((e) => e.field === field)
-        .map((e) => e.message);
-    }
-    return [];
-  };
+  // useForm reports failures only through state.errors; its submit handler returns nothing.
+  const hardFailure = !state.submitting && (state.errors?.getFormErrors().length ?? 0) > 0;
+  const fieldErrors = (field: string) => (state.errors?.getFieldErrors(field) ?? []).map((e) => e.message);
 
-  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    setHardFailure(false);
+  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     setDismissed(false);
-    try {
-      const result = (await handleSubmit(event)) as
-        | { kind: 'success' }
-        | { kind: 'error'; getFormErrors: () => readonly { message: string }[] }
-        | undefined;
-
-      if (result?.kind === 'error') {
-        const formErrors = result.getFormErrors?.() ?? [];
-        if (formErrors.length > 0) setHardFailure(true);
-      }
-    } catch {
-      setHardFailure(true);
-    }
+    return handleSubmit(event);
   };
 
   const showSuccess = state.succeeded && !dismissed;
@@ -135,7 +110,7 @@ const ContactFormFields = ({ formId }: { formId: string }) => {
       ) : null}
 
       {hardFailure ? (
-        <div className="mb-4">
+        <div className="mb-4" role="alert">
           <FormNotice heading={CONTACT_FORM_COPY.errorHeading} body={CONTACT_FORM_COPY.errorBody} />
         </div>
       ) : null}

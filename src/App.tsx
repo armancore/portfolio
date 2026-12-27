@@ -163,25 +163,24 @@ const AppContent = ({ pages }: AppProps) => {
         <div style={{ position: 'relative', zIndex: 2 }}>
           <Navbar />
           <main id="main">
-            <ErrorBoundary>
-              {/* Same wrapper on every device so hydration keeps the prerendered tree; performance mode only drops the animation. */}
-              <AnimatePresence mode="wait" initial={false}>
-                <m.div
-                  key={location.pathname}
-                  data-route-transition
-                  initial={performanceMode ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={
-                    performanceMode
-                      ? { opacity: 1, transition: { duration: 0 } }
-                      : { opacity: 0, y: -8, transition: { duration: DURATION.exit, ease: EASE } }
-                  }
-                  transition={performanceMode ? { duration: 0 } : { duration: DURATION.move, ease: EASE }}
-                >
-                  {routeTree}
-                </m.div>
-              </AnimatePresence>
-            </ErrorBoundary>
+            {/* Same wrapper on every device so hydration keeps the prerendered tree; performance mode only drops the animation. */}
+            <AnimatePresence mode="wait" initial={false}>
+              <m.div
+                key={location.pathname}
+                data-route-transition
+                initial={performanceMode ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={
+                  performanceMode
+                    ? { opacity: 1, transition: { duration: 0 } }
+                    : { opacity: 0, y: -8, transition: { duration: DURATION.exit, ease: EASE } }
+                }
+                transition={performanceMode ? { duration: 0 } : { duration: DURATION.move, ease: EASE }}
+              >
+                {/* Inside the keyed page, so an error clears when the visitor opens another page. */}
+                <ErrorBoundary>{routeTree}</ErrorBoundary>
+              </m.div>
+            </AnimatePresence>
           </main>
           <Footer />
         </div>
