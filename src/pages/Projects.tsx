@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useMemo, useSyncExternalStore } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { m } from 'motion/react';
 import { ArrowRight, Check, ExternalLink, Github } from 'lucide-react';
 import PageMeta from '../components/seo/PageMeta';
@@ -160,9 +160,28 @@ const ProjectCard = ({ project, index, wide }: { project: Project; index: number
   );
 };
 
+const noSubscription = () => () => {};
+
 const Projects = () => {
-  const [types, setTypes] = useState<Set<ProjectType>>(new Set());
-  const [stacks, setStacks] = useState<Set<string>>(new Set());
+  // Filters live in the address, so Back and shared links keep them.
+  const [params, setParams] = useSearchParams();
+  // The prerendered page has no filters; apply them only once hydration has matched it.
+  const hydrated = useSyncExternalStore(noSubscription, () => true, () => false);
+  const types = useMemo(
+    () => new Set(typeAxis.filter((t) => hydrated && params.getAll('type').includes(t))),
+    [hydrated, params]
+  );
+  const stacks = useMemo(
+    () => new Set(stackAxis.filter((s) => hydrated && params.getAll('stack').includes(s))),
+    [hydrated, params]
+  );
+
+  const setFilter = (key: 'type' | 'stack', values: Set<string>) => {
+    const next = new URLSearchParams(params);
+    next.delete(key);
+    values.forEach((value) => next.append(key, value));
+    setParams(next, { replace: true });
+  };
 
   const active = types.size + stacks.size > 0;
 
@@ -180,10 +199,7 @@ const Projects = () => {
     };
   }, [types, stacks]);
 
-  const reset = () => {
-    setTypes(new Set());
-    setStacks(new Set());
-  };
+  const reset = () => setParams({}, { replace: true });
 
   return (
     <div style={{ minHeight: '100svh' }}>
@@ -250,7 +266,7 @@ const Projects = () => {
                 type="button"
                 className="pj-toggle"
                 aria-pressed={types.size === 0}
-                onClick={() => setTypes(new Set())}
+                onClick={() => setFilter('type', new Set())}
               >
                 {PROJECTS_PAGE.allLabel}
               </button>
@@ -265,7 +281,7 @@ const Projects = () => {
                     aria-pressed={on}
                     disabled={!on && n === 0}
                     title={!on && n === 0 ? PROJECTS_PAGE.noMatchHint : undefined}
-                    onClick={() => setTypes((prev) => toggle(prev, t))}
+                    onClick={() => setFilter('type', toggle(types, t))}
                   >
                     {on ? <Check size={13} aria-hidden="true" /> : null}
                     {typeName(t)}
@@ -280,7 +296,7 @@ const Projects = () => {
                 type="button"
                 className="pj-toggle"
                 aria-pressed={stacks.size === 0}
-                onClick={() => setStacks(new Set())}
+                onClick={() => setFilter('stack', new Set())}
               >
                 {PROJECTS_PAGE.allLabel}
               </button>
@@ -295,7 +311,7 @@ const Projects = () => {
                     aria-pressed={on}
                     disabled={!on && n === 0}
                     title={!on && n === 0 ? PROJECTS_PAGE.noMatchHint : undefined}
-                    onClick={() => setStacks((prev) => toggle(prev, s))}
+                    onClick={() => setFilter('stack', toggle(stacks, s))}
                   >
                     {on ? <Check size={13} aria-hidden="true" /> : null}
                     {s}

@@ -176,7 +176,7 @@ const html = `<!doctype html>
   <section>
     <h2>Projects</h2>
     ${projectItems}
-    <p class="more">All ${PROJECTS.length} projects with source and live demos: ${SITE}/projects</p>
+    <p class="more">All ${PROJECTS.length} projects with live demos: ${SITE}/projects</p>
   </section>
 
 </body>

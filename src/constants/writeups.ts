@@ -24,7 +24,7 @@ export const PROJECT_WRITEUPS: Record<string, WriteupSection[]> = {
     {
       heading: "How it is built",
       paragraphs: [
-        "The API is Node.js with Express 5, PostgreSQL 16 and Prisma: 107 endpoints over 23 database models, with more than 9,000 lines of tests running in GitHub Actions.",
+        "The API is Node.js with Express 5, PostgreSQL 16 and Prisma: about 140 endpoints over 38 database models, with more than 9,000 lines of tests running in GitHub Actions.",
         "Sign-in uses short-lived JWT access tokens with rotating refresh tokens, and Redis keeps a revocation list so a signed-out token stops working at once. Redis also backs rate limiting, BullMQ notification jobs and the Socket.IO adapter for live updates, and Firebase sends push notifications to phones.",
         "The web app runs on Vercel, the API on Render and the database on Supabase. Docker Compose runs the whole stack for a college that wants to host it itself.",
       ],
@@ -156,7 +156,7 @@ export const PROJECT_WRITEUPS: Record<string, WriteupSection[]> = {
       heading: "How it is built",
       paragraphs: [
         "It uses React 19, Vite 7, Tailwind CSS v4 and React Router. The test itself is plain React state and hooks: a timer, the target text, and what has been typed, from which WPM, accuracy and errors are calculated on every keystroke.",
-        "Sign-in is handled by Clerk, test history and preferences are saved in the browser, and dark mode follows your system setting. Pages are split into separate chunks so the first load stays small.",
+        "Sign-in is handled by Clerk, test history and preferences are saved in the browser, and dark mode follows your system setting.",
       ],
     },
     {
@@ -171,7 +171,7 @@ export const PROJECT_WRITEUPS: Record<string, WriteupSection[]> = {
     {
       heading: "Why I built it",
       paragraphs: [
-        "General news aggregators rank stories by global popularity, so news from Nepal rarely appears unless you search for it by name. Nepal Patra starts from Nepal instead: every story in the feed is filtered for relevance to the country.",
+        "General news aggregators rank stories by global popularity, so news from Nepal rarely appears unless you search for it by name. Nepal Patra starts from Nepal instead: the home feed shows only stories that match a search for Nepal, and the categories add wider news.",
       ],
     },
     {
@@ -225,7 +225,7 @@ export const PROJECT_WRITEUPS: Record<string, WriteupSection[]> = {
       heading: "How it is built",
       paragraphs: [
         "It is a Flask app with SQLAlchemy models for users, posts and comments, and pages rendered on the server with Jinja templates. Lists are paginated six posts at a time, and there are custom 404 and 500 pages.",
-        "Passwords are hashed with Werkzeug, forms are protected against cross-site request forgery with Flask-WTF, and only the author of a post or comment can change or delete it. It is hosted on PythonAnywhere.",
+        "Passwords are hashed with Werkzeug, forms are protected against cross-site request forgery with Flask-WTF, and only the author can edit a post or comment. Authors can delete their own, and an admin can remove any of them. It is hosted on PythonAnywhere.",
       ],
     },
     {
