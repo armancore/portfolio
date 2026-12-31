@@ -29,5 +29,4 @@ dist-ssr
 !.env.example
 public/fonts/
 public/profile-*.avif
-public/profile-hero.*
-public/sitemap.xml
+public/profile-*.webp

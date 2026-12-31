@@ -1,4 +1,4 @@
-import React, { useMemo, useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { m } from 'motion/react';
 import { ArrowRight, Check, ExternalLink, Github } from 'lucide-react';
@@ -16,6 +16,7 @@ import {
   viewport,
 } from '../lib/motion';
 import { chip, monoLabel } from '../lib/styles';
+import { nextFilters } from '../lib/filters';
 
 const MotionLink = m.create(Link);
 
@@ -37,13 +38,6 @@ const typeName = (t: ProjectType) => (PROJECTS_PAGE.typeNames as Record<string, 
 
 const fill = (template: string, values: Record<string, number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
-
-const toggle = <T,>(set: Set<T>, value: T) => {
-  const next = new Set(set);
-  if (next.has(value)) next.delete(value);
-  else next.add(value);
-  return next;
-};
 
 const ProjectCard = ({ project, index, wide }: { project: Project; index: number; wide: boolean }) => {
   const { search } = useLocation();
@@ -177,14 +171,9 @@ const Projects = () => {
     [hydrated, params]
   );
 
-  // Without a value, clears that row of filters.
   const setFilter = (key: 'type' | 'stack', value?: string) => {
     // Read the address, not `params`: on a slow phone `params` lags behind quick taps.
-    const next = new URLSearchParams(window.location.search);
-    const values = value ? toggle(new Set(next.getAll(key)), value) : [];
-    next.delete(key);
-    values.forEach((v) => next.append(key, v));
-    setParams(next, { replace: true });
+    setParams(nextFilters(window.location.search, key, value), { replace: true });
   };
 
   const active = types.size + stacks.size > 0;

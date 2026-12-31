@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import { AnimatePresence, LazyMotion, domAnimation, m } from 'motion/react';
+import type { Variants } from 'motion/react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import NetworkBackground from './components/layout/NetworkBackground';
@@ -134,8 +135,17 @@ const ScrollToTop = () => {
   return null;
 };
 
+// A variant, not a plain prop: the leaving page keeps its old props and only reads `custom` fresh.
+const pageExit: Variants = {
+  exit: (instant: boolean) =>
+    instant
+      ? { opacity: 1, transition: { duration: 0 } }
+      : { opacity: 0, y: -8, transition: { duration: DURATION.exit, ease: EASE } },
+};
+
 const AppContent = ({ pages }: AppProps) => {
   const location = useLocation();
+  const navigationType = useNavigationType();
   usePreloadPages();
   const routes = (
     <Routes location={location}>
@@ -151,6 +161,8 @@ const AppContent = ({ pages }: AppProps) => {
   const device = useDeviceProfile();
   const performanceMode =
     device.reducedMotion || device.narrowViewport || device.coarsePointer || device.saveData;
+  // Back and Forward swap at once, so the browser restores the scroll position on the right page.
+  const instantExit = performanceMode || navigationType === 'POP';
 
   return (
     <LazyMotion features={domAnimation} strict>
@@ -164,17 +176,15 @@ const AppContent = ({ pages }: AppProps) => {
           <Navbar />
           <main id="main">
             {/* Same wrapper on every device so hydration keeps the prerendered tree; performance mode only drops the animation. */}
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence mode="wait" initial={false} custom={instantExit}>
               <m.div
                 key={location.pathname}
                 data-route-transition
                 initial={performanceMode ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={
-                  performanceMode
-                    ? { opacity: 1, transition: { duration: 0 } }
-                    : { opacity: 0, y: -8, transition: { duration: DURATION.exit, ease: EASE } }
-                }
+                variants={pageExit}
+                custom={instantExit}
+                exit="exit"
                 transition={performanceMode ? { duration: 0 } : { duration: DURATION.move, ease: EASE }}
               >
                 {/* Inside the keyed page, so an error clears when the visitor opens another page. */}

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { applyTheme, currentTheme } from '../../lib/theme';
 import { NAV_COPY } from '../../constants';

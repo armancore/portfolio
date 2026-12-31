@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { routeMeta } from '../../routes';
+import { SITE_ORIGIN, routeMeta } from '../../routes';
 
 type PageMetaProps = {
   path: string;
@@ -16,7 +16,7 @@ const PageMeta = ({ path }: PageMetaProps): null => {
   const { title, shareTitle, description } = routeMeta(path);
 
   useEffect(() => {
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    const canonicalUrl = `${SITE_ORIGIN}${path}`;
 
     document.title = title;
     updateMeta('meta[name="description"]', description);
@@ -28,7 +28,7 @@ const PageMeta = ({ path }: PageMetaProps): null => {
 
     const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (canonical) canonical.setAttribute('href', canonicalUrl);
-  }, [title, shareTitle, description]);
+  }, [path, title, shareTitle, description]);
 
   return null;
 };

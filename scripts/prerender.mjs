@@ -1,59 +1,11 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { applyMeta, insertPage } from './page-html.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, 'dist');
 const ssrDist = join(root, 'dist-ssr');
-
-const escapeAttr = (value) =>
-  value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-const escapeHtml = (value) =>
-  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-const setMeta = (html, attr, name, value) => {
-  const pattern = new RegExp(`(<meta\\s+${attr}="${name}"[^>]*?content=")[^"]*(")`, 'i');
-  if (!pattern.test(html)) throw new Error(`No <meta ${attr}="${name}"> in the template`);
-  return html.replace(pattern, `$1${escapeAttr(value)}$2`);
-};
-
-const applyMeta = (html, route, origin) => {
-  const url = `${origin}${route.path === '/' ? '/' : route.path}`;
-  const shareTitle = route.shareTitle ?? route.title;
-
-  let out = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(route.title)}</title>`);
-  out = setMeta(out, 'name', 'description', route.description);
-  out = setMeta(out, 'property', 'og:title', shareTitle);
-  out = setMeta(out, 'property', 'og:description', route.description);
-  out = setMeta(out, 'property', 'og:url', url);
-  out = setMeta(out, 'name', 'twitter:title', shareTitle);
-  out = setMeta(out, 'name', 'twitter:description', route.description);
-
-  if (route.noindex) {
-    out = out.replace(/\s*<link\s+rel="canonical"[^>]*>/i, '');
-    out = setMeta(out, 'name', 'robots', 'noindex, follow');
-  } else {
-    out = out.replace(
-      /(<link\s+rel="canonical"[^>]*?href=")[^"]*(")/i,
-      `$1${escapeAttr(url)}$2`
-    );
-  }
-
-  if (route.jsonLd) {
-    out = out.replace(
-      /(<script type="application\/ld\+json">)[\s\S]*?(<\/script>)/i,
-      `$1\n${JSON.stringify(route.jsonLd, null, 2)}\n  $2`
-    );
-  } else {
-    out = out.replace(
-      /\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
-      ''
-    );
-  }
-
-  return out;
-};
 
 // Lazy page per route, so its chunks can be preloaded instead of found only after the entry runs.
 const PAGE_SOURCES = {
@@ -89,6 +41,10 @@ const preloadTags = (files) =>
   files.map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`).join('\n  ');
 
 const main = async () => {
+  if (process.env.VERCEL_ENV === 'production' && !process.env.VITE_FORMSPREE_FORM_ID?.trim()) {
+    throw new Error('VITE_FORMSPREE_FORM_ID is not set, so the live site would have no contact form');
+  }
+
   const manifestPath = join(dist, '.vite', 'manifest.json');
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
   const entry = Object.values(manifest).find((chunk) => chunk.isEntry);
@@ -112,9 +68,7 @@ const main = async () => {
     const chunks = source ? collectChunks(manifest, source, entryFiles) : [];
     if (source && chunks.length === 0) throw new Error(`No chunks found for ${source}`);
 
-    const html = applyMeta(template, route, SITE_ORIGIN)
-      .replace('</head>', `  ${preloadTags(chunks)}\n</head>`)
-      .replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
+    const html = insertPage(applyMeta(template, route, SITE_ORIGIN), markup, preloadTags(chunks));
 
     const target = join(dist, route.file);
     await mkdir(dirname(target), { recursive: true });

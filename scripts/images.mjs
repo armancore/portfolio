@@ -1,4 +1,4 @@
-import { mkdir, stat } from 'node:fs/promises';
+import { stat } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -14,35 +14,24 @@ const TARGETS = [
   ['profile-640.avif', 640],
   ['profile-768.avif', 768],
   ['profile-960.avif', 960],
+  ['profile-640.webp', 640],
+  ['profile-960.webp', 960],
 ];
 
-const exists = async (path) => {
-  try {
-    await stat(path);
-    return true;
-  } catch {
-    return false;
-  }
-};
-
 const main = async () => {
-  if (!(await exists(SOURCE))) {
-    throw new Error(`Missing source image: ${SOURCE}`);
-  }
-
-  await mkdir(publicDir, { recursive: true });
+  // ctime, because a photo copied into place can keep an old mtime.
+  const { ctimeMs: sourceChanged } = await stat(SOURCE);
 
   for (const [name, width] of TARGETS) {
     const target = join(publicDir, name);
-    if (await exists(target)) {
+    const existing = await stat(target).catch(() => null);
+    if (existing && existing.mtimeMs >= sourceChanged) {
       console.log(`  images    -> public/${name} (cached)`);
       continue;
     }
 
-    await sharp(SOURCE)
-      .resize({ width, withoutEnlargement: true })
-      .avif({ quality: 55, effort: 4 })
-      .toFile(target);
+    const image = sharp(SOURCE).resize({ width, withoutEnlargement: true });
+    await (name.endsWith('.avif') ? image.avif({ quality: 55, effort: 4 }) : image.webp({ quality: 85 })).toFile(target);
 
     const { size } = await stat(target);
     console.log(`  images    -> public/${name} (${(size / 1024).toFixed(1)} kB)`);

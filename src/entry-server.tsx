@@ -1,4 +1,4 @@
-import { StaticRouter } from 'react-router';
+import { StaticRouter } from 'react-router-dom';
 import { renderToString } from 'react-dom/server';
 import App from './App';
 import type { PageComponents } from './App';

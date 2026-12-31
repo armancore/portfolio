@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 type Rgb = [number, number, number];
 type NetworkNode = { x: number; y: number; vx: number; vy: number };

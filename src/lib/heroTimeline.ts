@@ -1,3 +1,6 @@
+import { cubicBezier } from 'motion/react';
+import { EASE } from './motion';
+
 export const BEAT = {
   headAppear: 2.1,
   headVisible: 2.5,
@@ -8,35 +11,7 @@ export const BEAT = {
   loopEnd: 10.2,
 } as const;
 
-const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n);
-
-const bezier = (t: number): number => {
-  const x1 = 0.2;
-  const y1 = 0.85;
-  const x2 = 0.2;
-  const y2 = 1;
-
-  const cx = 3 * x1;
-  const bx = 3 * (x2 - x1) - cx;
-  const ax = 1 - cx - bx;
-  const cy = 3 * y1;
-  const by = 3 * (y2 - y1) - cy;
-  const ay = 1 - cy - by;
-
-  const sampleX = (u: number) => ((ax * u + bx) * u + cx) * u;
-  const sampleDerivativeX = (u: number) => (3 * ax * u + 2 * bx) * u + cx;
-
-  let guess = t;
-  for (let i = 0; i < 4; i += 1) {
-    const error = sampleX(guess) - t;
-    const derivative = sampleDerivativeX(guess);
-    if (Math.abs(derivative) < 1e-6) break;
-    guess -= error / derivative;
-  }
-  guess = clamp01(guess);
-
-  return ((ay * guess + by) * guess + cy) * guess;
-};
+const bezier = cubicBezier(...EASE);
 
 export const sweepAt = (t: number): number => {
   if (t < BEAT.crossStart) return 0;

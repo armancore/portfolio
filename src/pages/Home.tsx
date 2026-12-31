@@ -1,4 +1,3 @@
-import React from 'react';
 import PageMeta from '../components/seo/PageMeta';
 import Hero from '../components/sections/Hero';
 import Skills from '../components/sections/Skills';
