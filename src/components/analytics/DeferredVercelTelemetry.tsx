@@ -3,11 +3,6 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 const Analytics = lazy(() =>
   import('@vercel/analytics/react').then((module) => ({ default: module.Analytics }))
 );
-const SpeedInsights = lazy(() =>
-  import('@vercel/speed-insights/react').then((module) => ({
-    default: module.SpeedInsights,
-  }))
-);
 
 const DeferredVercelTelemetry = () => {
   const [enabled, setEnabled] = useState(false);
@@ -32,7 +27,6 @@ const DeferredVercelTelemetry = () => {
   return (
     <Suspense fallback={null}>
       <Analytics />
-      <SpeedInsights />
     </Suspense>
   );
 };

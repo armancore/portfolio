@@ -1,16 +1,6 @@
 import assert from 'node:assert/strict';
-import { after, test } from 'node:test';
-import { createServer } from 'vite';
-
-const server = await createServer({
-  server: { middlewareMode: true, ws: false },
-  appType: 'custom',
-  optimizeDeps: { noDiscovery: true },
-  logLevel: 'error',
-});
-after(() => server.close());
-
-const { nextFilters } = await server.ssrLoadModule('/src/lib/filters.ts');
+import { test } from 'node:test';
+import { nextFilters } from '../src/lib/filters.ts';
 
 test('quick taps add up, a second tap removes, and clearing touches one row only', () => {
   let search = '';
